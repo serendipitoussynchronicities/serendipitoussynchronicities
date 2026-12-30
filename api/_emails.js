@@ -19,7 +19,7 @@ function shell({ site, address, preheader, body }) {
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:${CREAM};border-radius:6px;overflow:hidden;">
 <tr><td style="padding:24px 36px 18px;border-bottom:1px solid #e7d9ee;">
   <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-    <td style="padding-right:14px;"><img src="${site}/assets/logo-icon-v2.png" width="52" height="52" alt="" style="display:block;border:0;"></td>
+    <td style="padding-right:14px;"><img src="${site}/assets/logo-mark.png" width="52" height="52" alt="" style="display:block;border:0;"></td>
     <td style="font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:19px;line-height:1.15;color:${PURPLE};">Serendipitous<br>Synchronicities</td>
   </tr></table>
 </td></tr>
