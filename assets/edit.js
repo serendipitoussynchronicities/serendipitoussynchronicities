@@ -238,19 +238,32 @@
     }
 
     function collect() {
-      var doc = frame.contentDocument, out = { texts: {}, images: {}, links: {} };
+      var doc = frame.contentDocument, win = frame.contentWindow, out = { texts: {}, images: {}, links: {} };
+      var dflt = win.__dflt || {};
       doc.querySelectorAll('[data-edit]').forEach(function (el) {
         var k = el.getAttribute('data-edit'), now = el.innerHTML.trim();
+        if (k in dflt) return; // drawn by the page script: handled below
         if (now !== (S.orig.texts[k] || '').trim()) out.texts[k] = now;
       });
       doc.querySelectorAll('[data-edit-img]').forEach(function (el) {
         var k = el.getAttribute('data-edit-img'), o = S.orig.images[k], src = el.getAttribute('src');
+        if (('img:' + k) in dflt || !o) return;
         if (norm(src) !== norm(o.src) || el.alt !== o.alt) out.images[k] = { src: src, alt: el.alt };
       });
       doc.querySelectorAll('[data-edit-link]').forEach(function (el) {
         var k = el.getAttribute('data-edit-link'), o = S.orig.links[k], n = labelNode(el);
         var text = n ? n.nodeValue.trim() : '', href = el.getAttribute('href') || '';
         if (text !== o.text || href !== o.href) out.links[k] = { href: href, text: text };
+      });
+      var ovr = win.__ovr || { texts: {}, images: {} };
+      Object.keys(dflt).forEach(function (k) {
+        if (k.indexOf('img:') === 0) {
+          var key = k.slice(4), im = ovr.images[key], d0 = dflt[k];
+          if (im && (norm(im.src) !== norm(d0.src) || im.alt !== d0.alt)) out.images[key] = { src: im.src, alt: im.alt };
+        } else {
+          var v = ovr.texts[k];
+          if (v != null && String(v).trim() !== String(dflt[k]).trim()) out.texts[k] = String(v).trim();
+        }
       });
       return out;
     }
@@ -278,15 +291,29 @@
         '.reveal,[data-reveal]{opacity:1!important;transform:none!important}';
       doc.head.appendChild(st);
 
-      doc.querySelectorAll('[data-edit]').forEach(function (el) {
+      function arm(el) {
+        if (el.__armed) return; el.__armed = true;
         el.setAttribute('contenteditable', 'true'); el.setAttribute('spellcheck', 'true');
-        el.addEventListener('input', dirty);
-        el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doc.execCommand('insertLineBreak'); } });
+        el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doc.execCommand('insertLineBreak'); } if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
+        el.addEventListener('keyup', function (e) { if (e.key === ' ') e.stopPropagation(); });
         el.addEventListener('paste', function (e) {
           e.preventDefault();
           var t = (e.clipboardData || win.clipboardData).getData('text/plain').replace(/\r?\n+/g, ' ');
           doc.execCommand('insertText', false, t);
         });
+      }
+      doc.querySelectorAll('[data-edit]').forEach(arm);
+      // text the page draws itself (slider, cards): arm it as it appears, and remember edits
+      new win.MutationObserver(function (list) {
+        list.forEach(function (m) {
+          if (m.type === 'attributes') { if (m.target.hasAttribute('data-edit')) arm(m.target); return; }
+          m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.hasAttribute('data-edit')) arm(n); n.querySelectorAll('[data-edit]').forEach(arm); } });
+        });
+      }).observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-edit'] });
+      doc.addEventListener('input', function (e) {
+        var el = e.target.closest && e.target.closest('[data-edit]');
+        if (el) { win.__ovr.texts[el.getAttribute('data-edit')] = el.innerHTML; }
+        dirty();
       });
 
       doc.addEventListener('click', async function (e) {
@@ -314,6 +341,8 @@
       if (!ok) return;
       if (chosen) { img.src = chosen; img.removeAttribute('srcset'); }
       img.alt = alt.value.trim();
+      var w = img.ownerDocument.defaultView, ik = img.getAttribute('data-edit-img');
+      if (w.__dflt && ('img:' + ik) in w.__dflt) w.__ovr.images[ik] = { src: img.getAttribute('src'), alt: img.alt };
       dirty();
     }
 
@@ -373,6 +402,15 @@
   var today = function () { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   var nice = function (d) { var p = String(d).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); };
 
+  var niceTime = function (iso) { return new Date(iso).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }); };
+  var toLocalInput = function (iso) { var d = new Date(iso), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); };
+  var ytId = function (v) {
+    v = String(v || '').trim();
+    if (/^[\w-]{11}$/.test(v)) return v;
+    var m = /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?:[?&#/]|$)/i.exec(v);
+    return m ? m[1] : '';
+  };
+
   async function blogView(root) {
     var box = h('div', { class: 'scroll' });
     root.appendChild(box);
@@ -385,7 +423,7 @@
       h('button', { class: 'btn primary', type: 'button', text: 'Write a new post', onclick: function () { postForm(box, null); } }),
       h('ul', { class: 'posts' }, list.length ? list.map(function (p) {
         return h('li', { class: 'post' }, h('strong', { text: p.title || '(Untitled)' }),
-          h('span', { class: 'pill' + (p.published ? '' : ' draft'), text: p.published ? (p.hasChanges ? 'Live, with unpublished changes' : 'Live') : 'Draft' }),
+          h('span', { class: 'pill' + (p.published ? '' : ' draft'), text: !p.published ? 'Draft' : (p.publishAt && Date.parse(p.publishAt) > Date.now() ? 'Scheduled for ' + niceTime(p.publishAt) : (p.hasChanges ? 'Live, with unpublished changes' : 'Live')) }),
           h('span', { class: 'hint', text: nice(p.date) }),
           h('button', { class: 'btn small', type: 'button', text: 'Open', onclick: function () { postForm(box, p.slug); } }));
       }) : [h('li', { class: 'post', text: 'No posts yet.' })]));
@@ -393,10 +431,12 @@
   }
 
   async function postForm(box, slug) {
-    var isNew = !slug, post = { title: '', category: 'Soul wisdom', date: today(), excerpt: '', image: '', imageAlt: '', caption: '', body: '' }, live = false;
+    var isNew = !slug, post = { title: '', category: 'Soul wisdom', date: today(), excerpt: '', image: '', imageAlt: '', caption: '', body: '', video: '' }, live = false, scheduledAt = '';
     if (!isNew) {
-      try { var r = await api('GET', 'post?slug=' + encodeURIComponent(slug)); post = r.post; live = r.published; } catch (e) { return toast(e.message, true); }
+      try { var r = await api('GET', 'post?slug=' + encodeURIComponent(slug)); post = r.post; live = r.published; scheduledAt = r.publishAt || ''; } catch (e) { return toast(e.message, true); }
     }
+    var isSched = Boolean(scheduledAt) && Date.parse(scheduledAt) > Date.now();
+    if (isSched) live = false;
     var f = {
       title: h('input', { id: 'bt', type: 'text', value: post.title, maxlength: '160' }),
       category: h('input', { id: 'bc', type: 'text', value: post.category, maxlength: '40' }),
@@ -418,8 +458,35 @@
     } });
     var rmBtn = h('button', { class: 'btn small', type: 'button', text: 'Remove picture', onclick: function () { img = ''; thumb.style.display = 'none'; markDirty(); } });
 
+    var kind = post.video ? 'video' : (post.image ? 'photo' : 'none');
+    var kindSel = h('select', { id: 'bk' }, h('option', { value: 'none', text: 'No picture or video' }), h('option', { value: 'photo', text: 'A photo' }), h('option', { value: 'video', text: 'A YouTube video' }));
+    kindSel.value = kind;
+    var vurl = h('input', { id: 'bv', type: 'text', placeholder: 'https://www.youtube.com/watch?v=...', value: post.video ? 'https://www.youtube.com/watch?v=' + post.video : '' });
+    var vthumb = h('img', { alt: '', style: 'display:none' });
+    var vnote = h('p', { class: 'hint', text: 'Paste the address of your video from YouTube. It plays right on your post.' });
+    function vupdate() {
+      var id = ytId(vurl.value);
+      vthumb.style.display = id ? '' : 'none';
+      if (id) vthumb.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+      vnote.textContent = !vurl.value.trim() ? 'Paste the address of your video from YouTube. It plays right on your post.' : (id ? 'Got it. This video will play on your post.' : 'That does not look like a YouTube address yet.');
+    }
+    vurl.addEventListener('input', function () { vupdate(); markDirty(); });
+    var photoPanel = h('div', {}, h('div', { class: 'thumb' }, thumb, pickBtn, rmBtn), h('div', { style: 'margin-top:14px' }, field('ba', 'Describe the photo', f.alt, 'A few words, for people who cannot see it.')));
+    var videoPanel = h('div', {}, field('bv', 'YouTube address', vurl, null), h('div', { class: 'thumb' }, vthumb), vnote);
+    function showKind() { kind = kindSel.value; photoPanel.hidden = kind !== 'photo'; videoPanel.hidden = kind !== 'video'; }
+    kindSel.addEventListener('change', function () { showKind(); markDirty(); });
+    showKind(); vupdate();
+
     var rt = h('div', { class: 'rt', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Post text', spellcheck: 'true' });
     rt.innerHTML = post.body || '<p><br></p>';
+    // Tidies spacing: removes empty paragraphs, turns stray line breaks into spaces, joins words back together
+    function tidy() {
+      var html = rt.innerHTML.replace(/<p>([\s\S]*?)<\/p>/g, function (m, inner) {
+        return inner.split(/(?:\s*<br\s*\/?>\s*){2,}/).map(function (x) { return x.replace(/\s*<br\s*\/?>\s*/g, ' ').replace(/&nbsp;/g, ' ').trim(); }).filter(function (x) { return x.replace(/<[^>]*>/g, '').trim(); }).map(function (x) { return '<p>' + x + '</p>'; }).join('');
+      }).replace(/<div>([\s\S]*?)<\/div>/g, '<p>$1</p>');
+      rt.innerHTML = html || '<p><br></p>';
+    }
+    if (post.body) { rt.innerHTML = rt.innerHTML.replace(/<p>(?:\s|<br>|&nbsp;)*<\/p>/g, ''); }
     var cmd = function (c, v) { rt.focus(); document.execCommand(c, false, v); markDirty(); };
     var tool = function (label, title, fn) { return h('button', { type: 'button', title: title, 'aria-label': title, text: label, onmousedown: function (e) { e.preventDefault(); }, onclick: fn }); };
     var tools = h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Formatting' },
@@ -436,20 +503,37 @@
         if (!ok) return;
         rt.focus(); sel.removeAllRanges(); sel.addRange(range); document.execCommand('createLink', false, url.value.trim()); markDirty();
       }),
-      tool('Remove link', 'Remove link', function () { cmd('unlink'); }));
+      tool('Remove link', 'Remove link', function () { cmd('unlink'); }),
+      tool('Fix spacing', 'Remove extra blank lines and broken lines', function () { tidy(); markDirty(); toast('Spacing tidied up.'); }),
+      tool('Button', 'Add a button', async function () {
+        var sel = getSelection(), range = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+        var label = h('input', { id: 'btl', type: 'text', maxlength: '60', value: sel && !sel.isCollapsed ? sel.toString().slice(0, 60) : '' });
+        var href = h('input', { id: 'bth', type: 'text', placeholder: 'https://' });
+        var ok = await modal({ title: 'Add a button', content: h('div', {}, field('btl', 'What the button says', label, 'For example: Book a reading'), field('bth', 'Where it goes', href, 'A full web address starting with https://, or a page of your site like contact.html')),
+          actions: [{ label: 'Cancel', value: false }, { label: 'Add button', kind: 'primary', value: true, validate: function () {
+            if (!label.value.trim()) return 'Please type what the button should say.';
+            return /^(https?:\/\/|mailto:|tel:|\/)\S+$/i.test(href.value.trim()) || /^[a-z0-9-]+(\.html)?(#[\w-]+)?$/i.test(href.value.trim()) ? null : 'Please start with https:// or use a page name like contact.html.';
+          } }] });
+        if (!ok) return;
+        var u = href.value.trim(); if (!/^(https?:|mailto:|tel:|\/)/i.test(u)) u = '/' + u;
+        rt.focus(); if (range) { sel.removeAllRanges(); sel.addRange(range); }
+        var e = function (t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        document.execCommand('insertHTML', false, '<p><a class="btn btn-primary" href="' + e(u) + '" contenteditable="false">' + e(label.value.trim()) + '</a></p><p><br></p>'); markDirty();
+      }));
     rt.addEventListener('input', markDirty);
     rt.addEventListener('paste', function (e) {
       e.preventDefault();
       var t = (e.clipboardData || window.clipboardData).getData('text/plain');
       var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
-      document.execCommand('insertHTML', false, t.split(/\n{2,}/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join(''));
+      // blank lines start a new paragraph; single line breaks inside a paragraph are just where the source wrapped, so they become spaces
+      document.execCommand('insertHTML', false, t.replace(/\r/g, '').split(/\n\s*\n+/).map(function (p) { return p.replace(/\s*\n\s*/g, ' ').trim(); }).filter(Boolean).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''));
     });
 
     function markDirty() { S.dirty = true; S.saveDraft = save; stat.textContent = 'You have changes'; stat.className = 'status dirty'; }
     var stat = h('span', { class: 'status', text: isNew ? 'New post' : (live ? 'Live' : 'Draft') });
     ['title', 'category', 'date', 'excerpt', 'alt', 'caption'].forEach(function (k) { f[k].addEventListener('input', markDirty); });
 
-    function gather() { return { title: f.title.value.trim(), category: f.category.value.trim(), date: f.date.value, excerpt: f.excerpt.value.trim(), image: img, imageAlt: f.alt.value.trim(), caption: f.caption.value.trim(), body: rt.innerHTML }; }
+    function gather() { return { title: f.title.value.trim(), category: f.category.value.trim(), date: f.date.value, excerpt: f.excerpt.value.trim(), image: kind === 'photo' ? img : '', imageAlt: kind === 'photo' ? f.alt.value.trim() : '', video: kind === 'video' ? (ytId(vurl.value) || vurl.value.trim()) : '', caption: kind === 'none' ? '' : f.caption.value.trim(), body: rt.innerHTML }; }
     var currentSlug = slug;
     async function save() {
       var s = (f.slug.value || slugify(f.title.value)).trim();
@@ -458,12 +542,33 @@
       currentSlug = s; f.slug.readOnly = true; S.dirty = false; stat.textContent = 'Draft saved'; stat.className = 'status';
     }
 
+    var whenSel = h('select', { id: 'bw' }, h('option', { value: 'now', text: 'Right away' }), h('option', { value: 'later', text: 'At a date and time I choose' }));
+    var whenAt = h('input', { id: 'bwt', type: 'datetime-local', value: isSched ? toLocalInput(scheduledAt) : '' });
+    var whenBox = h('div', { class: 'field' }, h('label', { for: 'bw', text: 'When should it go live?' }), whenSel, whenAt, h('p', { class: 'hint', text: 'Pick a future date and time and your post appears on its own then. Times are in your own time zone.' }));
+    whenSel.value = isSched ? 'later' : 'now';
+    var pubBtn;
+    function showWhen() {
+      whenAt.hidden = whenSel.value !== 'later';
+      if (pubBtn) pubBtn.textContent = whenSel.value === 'later' ? (isSched ? 'Update the schedule' : 'Schedule post') : (live ? 'Publish my changes' : 'Publish post');
+    }
+    whenSel.addEventListener('change', showWhen);
+    whenBox.hidden = live;
+
     async function publishNow() {
       try {
+        var at = '';
+        if (!live && whenSel.value === 'later') {
+          if (!whenAt.value) throw new Error('Please choose the date and time.');
+          var t = new Date(whenAt.value);
+          if (!(t.getTime() > Date.now() + 60000)) throw new Error('Please choose a time in the future.');
+          at = t.toISOString();
+          f.date.value = whenAt.value.slice(0, 10);
+        }
         await save();
-        await api('POST', 'post-publish', { slug: currentSlug, data: gather() });
-        live = true; toast('Published! Your post is live.'); stat.textContent = 'Live';
-        var go = await modal({ title: 'Your post is live', content: h('p', { text: 'It can take up to a minute to show on your site.' }), actions: [{ label: 'Back to my posts', value: 'back' }, { label: 'View the post', kind: 'primary', value: 'view' }] });
+        await api('POST', 'post-publish', { slug: currentSlug, data: gather(), publishAt: at });
+        if (at) { toast('Scheduled for ' + niceTime(at) + '.'); }
+        else { live = true; toast('Published! Your post is live.'); stat.textContent = 'Live'; }
+        var go = await modal({ title: at ? 'Your post is scheduled' : 'Your post is live', content: h('p', { text: at ? 'It will appear on your site on ' + niceTime(at) + '. You can change or cancel this any time before then.' : 'It can take up to a minute to show on your site.' }), actions: at ? [{ label: 'Back to my posts', kind: 'primary', value: 'back' }] : [{ label: 'Back to my posts', value: 'back' }, { label: 'View the post', kind: 'primary', value: 'view' }] });
         if (go === 'view') window.open('/blog/' + currentSlug, '_blank');
         box.parentNode.innerHTML = ''; S.dirty = false; blogView(document.querySelector('.work'));
       } catch (e) { toast(e.message, true); }
@@ -475,13 +580,13 @@
       modal({ title: 'Preview (not published)', wide: true, content: fr, actions: [{ label: 'Close preview', value: true }] });
     }
 
-    var actions = h('div', { class: 'actions' },
+    var actions = h('div', { class: 'actions sticky' },
       h('button', { class: 'btn', type: 'button', text: 'Save draft', onclick: async function () { try { await save(); toast('Draft saved.'); } catch (e) { toast(e.message, true); } } }),
       h('button', { class: 'btn', type: 'button', text: 'Preview', onclick: preview }),
-      h('button', { class: 'btn primary', type: 'button', text: live ? 'Publish my changes' : 'Publish post', onclick: publishNow }),
-      live ? h('button', { class: 'btn', type: 'button', text: 'Take it off my site', onclick: async function () {
-        if (!(await ask('Take this post off your site?', 'It goes back to being a draft. You can publish it again any time.', 'Take it off'))) return;
-        try { await api('POST', 'post-unpublish', { slug: currentSlug }); live = false; toast('The post is now a draft.'); S.dirty = false; box.parentNode.innerHTML = ''; blogView(document.querySelector('.work')); } catch (e) { toast(e.message, true); }
+      (pubBtn = h('button', { class: 'btn primary', type: 'button', text: live ? 'Publish my changes' : 'Publish post', onclick: publishNow })),
+      (live || isSched) ? h('button', { class: 'btn', type: 'button', text: isSched ? 'Cancel the schedule' : 'Take it off my site', onclick: async function () {
+        if (!(await ask(isSched ? 'Cancel the schedule?' : 'Take this post off your site?', 'It goes back to being a draft. You can publish it again any time.', isSched ? 'Cancel schedule' : 'Take it off'))) return;
+        try { await api('POST', 'post-unpublish', { slug: currentSlug }); live = false; isSched = false; toast('The post is now a draft.'); S.dirty = false; box.parentNode.innerHTML = ''; blogView(document.querySelector('.work')); } catch (e) { toast(e.message, true); }
       } }) : null,
       !isNew ? h('button', { class: 'btn danger', type: 'button', text: 'Delete', onclick: async function () {
         if (!(await ask('Delete this post?', 'It disappears from your site and from this list.', 'Delete', true))) return;
@@ -495,11 +600,14 @@
       field('bt', 'Title', f.title),
       h('div', { class: 'row' }, field('bc', 'Topic', f.category, 'A short label above the title, like Soul wisdom.'), field('bd', 'Date shown on the post', f.date)),
       field('be', 'Short summary', f.excerpt, 'One or two sentences. This shows on the blog page.'),
-      h('div', { class: 'field' }, h('span', { class: 'label', text: 'Photo (optional)' }), h('div', { class: 'thumb' }, thumb, pickBtn, rmBtn)),
-      h('div', { class: 'row' }, field('ba', 'Describe the photo', f.alt, 'A few words, for people who cannot see it.'), field('bp', 'Caption (optional)', f.caption)),
+      field('bk', 'Picture or video (optional)', kindSel),
+      photoPanel, videoPanel,
+      field('bp', 'Caption under it (optional)', f.caption),
       h('div', { class: 'field' }, h('span', { class: 'label', text: 'Your post' }), h('div', {}, tools, rt)),
       field('bs', 'Web address', f.slug, 'Made from your title. It cannot be changed after the first save.'),
+      whenBox,
       actions));
+    showWhen();
   }
 
   boot();

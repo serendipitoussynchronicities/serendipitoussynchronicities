@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
-    { "source": "/blog/:slug", "destination": "/blog-post.html" }
+    { "source": "/blog/:slug", "destination": "/blog-post" }
   ],
   "headers": [
     { "source": "/edit", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-store" }] },

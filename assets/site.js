@@ -17,9 +17,21 @@
     return null;
   }
 
+  // Text and pictures that page scripts draw themselves ask for their words here, so a
+  // published change wins over the built-in words.
+  window.__ovr = window.__ovr || { texts: {}, images: {} };
+  window.__dflt = window.__dflt || {};
+  window.T = function (k, d) { window.__dflt[k] = d; var v = window.__ovr.texts[k]; return v != null ? v : d; };
+  window.I = function (k, src, alt) {
+    window.__dflt['img:' + k] = { src: src, alt: alt };
+    var o = window.__ovr.images[k];
+    return o ? { src: url(o.src), alt: o.alt } : { src: src, alt: alt };
+  };
+
   // Applies { texts, images, links } to the page.
   function applyPage(d) {
     if (!d) return;
+    window.__ovr = { texts: Object.assign({}, d.texts || {}), images: Object.assign({}, d.images || {}) };
     Object.keys(d.texts || {}).forEach(function (k) {
       var el = document.querySelector('[data-edit="' + k + '"]');
       if (el) el.innerHTML = d.texts[k];
@@ -35,6 +47,7 @@
       var n = labelNode(el);
       if (n && d.links[k].text) n.nodeValue = d.links[k].text + ' ';
     });
+    (window.__rerender || []).forEach(function (f) { try { f(); } catch (e) { /* ignore */ } });
   }
   window.__applyPage = applyPage;
   window.__labelNode = labelNode;
@@ -42,7 +55,11 @@
   // ---- blog list ----
   var arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>';
   function meta(p) { return '<p class="meta">' + (p.category ? '<span>' + esc(p.category) + '</span>' : '') + '<span>' + esc(nice(p.date)) + '</span><span>' + p.readMin + ' min read</span></p>'; }
-  function figure(p, w, h) { return p.image ? '<figure><img src="' + esc(url(p.image)) + '" width="' + w + '" height="' + h + '" alt="' + esc(p.imageAlt) + '"></figure>' : '<figure></figure>'; }
+  function figure(p, w, h) {
+    if (!p.image && p.video && /^[\w-]{11}$/.test(p.video)) return '<figure class="has-video"><img src="https://i.ytimg.com/vi/' + p.video + '/hqdefault.jpg" width="' + w + '" height="' + h + '" alt=""></figure>';
+    return figureImg(p, w, h);
+  }
+  function figureImg(p, w, h) { return p.image ? '<figure><img src="' + esc(url(p.image)) + '" width="' + w + '" height="' + h + '" alt="' + esc(p.imageAlt) + '"></figure>' : '<figure></figure>'; }
 
   function renderList(posts) {
     var root = document.querySelector('.blog-list .wrap');
@@ -74,11 +91,13 @@
     q('#post-meta').innerHTML = (p.category ? '<span>' + esc(p.category) + '</span>' : '') + '<span>' + esc(nice(p.date)) + '</span><span>' + p.readMin + ' min read</span>';
     q('#post-title').textContent = p.title;
     var hero = q('#post-hero');
-    if (p.image) {
+    var cap = p.caption ? '<figcaption>' + esc(p.caption) + '</figcaption>' : '<figcaption></figcaption>';
+    if (p.video && /^[\w-]{11}$/.test(p.video)) {
       hero.hidden = false;
-      hero.querySelector('img').src = url(p.image);
-      hero.querySelector('img').alt = p.imageAlt || '';
-      hero.querySelector('figcaption').textContent = p.caption || '';
+      hero.innerHTML = '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + p.video + '" title="' + esc(p.title) + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' + cap;
+    } else if (p.image) {
+      hero.hidden = false;
+      hero.innerHTML = '<img src="' + esc(url(p.image)) + '" width="1000" height="750" alt="' + esc(p.imageAlt || '') + '">' + cap;
     } else hero.hidden = true;
     q('#post-body').innerHTML = p.body;
   }
