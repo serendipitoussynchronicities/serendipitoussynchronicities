@@ -1,8 +1,7 @@
 // Every editor route lives in this one function: /api/edit/<route>
-import { setup } from '../../lib/setup.js';
-
 export default async function handler(req, res) {
   try {
+    const { setup } = await import('../../lib/setup.js');
     return await (await setup()).editor(req, res);
   } catch (err) {
     console.error('editor unavailable:', err);

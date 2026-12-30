@@ -1,10 +1,9 @@
 // Public, cacheable read of published content. Never needs a sign-in, and
 // never fails: on any problem it answers "nothing published" and the site
 // shows what it was built with.
-import { setup } from '../lib/setup.js';
-
 export default async function handler(req, res) {
   try {
+    const { setup } = await import('../lib/setup.js');
     return await (await setup()).content(req, res);
   } catch (err) {
     console.error('content unavailable:', err);
