@@ -12,8 +12,7 @@
   "dependencies": {
     "@noble/hashes": "^2.4.0",
     "@supabase/supabase-js": "^2.117.2",
-    "jose": "^6.2.13",
-    "sanitize-html": "^2.18.1"
+    "jose": "^6.2.13"
   },
   "engines": {
     "node": "24.x"
