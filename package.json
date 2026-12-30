@@ -14,5 +14,8 @@
     "@supabase/supabase-js": "^2.117.2",
     "jose": "^6.2.13",
     "sanitize-html": "^2.18.1"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
