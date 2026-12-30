@@ -94,7 +94,7 @@
     var cap = p.caption ? '<figcaption>' + esc(p.caption) + '</figcaption>' : '<figcaption></figcaption>';
     if (p.video && /^[\w-]{11}$/.test(p.video)) {
       hero.hidden = false;
-      hero.innerHTML = '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + p.video + '" title="' + esc(p.title) + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' + cap;
+      hero.innerHTML = '<div class="video' + (p.videoShort ? ' short' : '') + '"><iframe src="https://www.youtube-nocookie.com/embed/' + p.video + '" title="' + esc(p.title) + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' + cap;
     } else if (p.image) {
       hero.hidden = false;
       hero.innerHTML = '<img src="' + esc(url(p.image)) + '" width="1000" height="750" alt="' + esc(p.imageAlt || '') + '">' + cap;

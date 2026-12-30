@@ -441,7 +441,7 @@
   var ytId = function (v) {
     v = String(v || '').trim();
     if (/^[\w-]{11}$/.test(v)) return v;
-    var m = /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?:[?&#/]|$)/i.exec(v);
+    var m = /^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?:[?&#/]|$)/i.exec(v);
     return m ? m[1] : '';
   };
 
@@ -495,7 +495,7 @@
     var kind = post.video ? 'video' : (post.image ? 'photo' : 'none');
     var kindSel = h('select', { id: 'bk' }, h('option', { value: 'none', text: 'No picture or video' }), h('option', { value: 'photo', text: 'A photo' }), h('option', { value: 'video', text: 'A YouTube video' }));
     kindSel.value = kind;
-    var vurl = h('input', { id: 'bv', type: 'text', placeholder: 'https://www.youtube.com/watch?v=...', value: post.video ? 'https://www.youtube.com/watch?v=' + post.video : '' });
+    var vurl = h('input', { id: 'bv', type: 'text', placeholder: 'https://www.youtube.com/watch?v=...', value: post.video ? 'https://www.youtube.com/' + (post.videoShort ? 'shorts/' : 'watch?v=') + post.video : '' });
     var vthumb = h('img', { alt: '', style: 'display:none' });
     var vnote = h('p', { class: 'hint', text: 'Paste the address of your video from YouTube. It plays right on your post.' });
     function vupdate() {
@@ -567,7 +567,7 @@
     var stat = h('span', { class: 'status', text: isNew ? 'New post' : (live ? 'Live' : 'Draft') });
     ['title', 'category', 'date', 'excerpt', 'alt', 'caption'].forEach(function (k) { f[k].addEventListener('input', markDirty); });
 
-    function gather() { return { title: f.title.value.trim(), category: f.category.value.trim(), date: f.date.value, excerpt: f.excerpt.value.trim(), image: kind === 'photo' ? img : '', imageAlt: kind === 'photo' ? f.alt.value.trim() : '', video: kind === 'video' ? (ytId(vurl.value) || vurl.value.trim()) : '', caption: kind === 'none' ? '' : f.caption.value.trim(), body: rt.innerHTML }; }
+    function gather() { return { title: f.title.value.trim(), category: f.category.value.trim(), date: f.date.value, excerpt: f.excerpt.value.trim(), image: kind === 'photo' ? img : '', imageAlt: kind === 'photo' ? f.alt.value.trim() : '', video: kind === 'video' ? vurl.value.trim() : '', caption: kind === 'none' ? '' : f.caption.value.trim(), body: rt.innerHTML }; }
     var currentSlug = slug;
     async function save() {
       var s = (f.slug.value || slugify(f.title.value)).trim();

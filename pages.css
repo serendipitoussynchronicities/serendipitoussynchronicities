@@ -186,3 +186,4 @@ body.cart-open .cart-veil{opacity:1;pointer-events:auto}
 .has-video::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(74,11,120,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/60% no-repeat;pointer-events:none}
 .prose .btn{display:inline-flex;margin:4px 0 20px;text-decoration:none;color:var(--purple-deep)}
 .prose .btn.btn-primary{color:var(--navy-deep)}
+.post-hero .video.short{aspect-ratio:9/16;max-width:360px;margin:0 auto}
