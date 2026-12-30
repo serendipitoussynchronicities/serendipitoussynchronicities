@@ -99,7 +99,7 @@
       hero.hidden = false;
       hero.innerHTML = '<img src="' + esc(url(p.image)) + '" width="1000" height="750" alt="' + esc(p.imageAlt || '') + '">' + cap;
     } else hero.hidden = true;
-    q('#post-body').innerHTML = p.body;
+    q('#post-body').innerHTML = String(p.body || '').replace(/([^\s.!?:"\u201d>])\s*<br>\s*/g, '$1 ');
   }
   window.renderPost = renderPost;
 

@@ -520,7 +520,7 @@
       }).replace(/<div>([\s\S]*?)<\/div>/g, '<p>$1</p>');
       rt.innerHTML = html || '<p><br></p>';
     }
-    if (post.body) { rt.innerHTML = rt.innerHTML.replace(/<p>(?:\s|<br>|&nbsp;)*<\/p>/g, ''); }
+    if (post.body) { rt.innerHTML = rt.innerHTML.replace(/<p>(?:\s|<br>|&nbsp;)*<\/p>/g, '').replace(/([^\s.!?:"\u201d>])\s*<br>\s*/g, '$1 '); }
     var cmd = function (c, v) { rt.focus(); document.execCommand(c, false, v); markDirty(); };
     var tool = function (label, title, fn) { return h('button', { type: 'button', title: title, 'aria-label': title, text: label, onmousedown: function (e) { e.preventDefault(); }, onclick: fn }); };
     var tools = h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Formatting' },
