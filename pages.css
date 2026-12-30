@@ -165,3 +165,16 @@ body.cart-open .cart-veil{opacity:1;pointer-events:auto}
 .band-signup.gift{max-width:640px;align-items:center}
 .band-signup .gift-cover{border-color:#fff;width:clamp(110px,11vw,140px)}
 .band-form:not(.band-contact) .band-sun{right:-260px;width:400px;height:400px}
+
+/* blog: posts added through the editor */
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:clamp(20px,3vw,36px);margin-top:clamp(28px,4vw,48px)}
+.post-card{display:block;text-decoration:none;color:inherit}
+.post-card figure{margin:0 0 14px;aspect-ratio:4/3;overflow:hidden;border-radius:18px;border:3px solid var(--navy);background:var(--teal-mist)}
+.post-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.post-card:hover img{transform:scale(1.03)}
+.post-card h3{font-size:1.35rem;margin:0 0 8px}
+.post-card p:not(.meta){margin:0}
+.prose h3{font-size:1.25rem;margin:30px 0 10px}
+.prose ul,.prose ol{font-size:1.14rem;line-height:1.75;margin:0 0 20px;padding-left:1.3em}
+.prose blockquote{margin:28px 0;padding:4px 0 4px 20px;border-left:4px solid var(--orange);font-style:italic}
+.prose a{color:var(--teal-deep)}

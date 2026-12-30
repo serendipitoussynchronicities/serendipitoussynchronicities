@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
-<body>
+<body data-page="contact">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -64,14 +64,14 @@
   <section class="contact-page pad" style="padding-top:clamp(48px,6vw,88px)">
     <div class="wrap twocol">
       <div>
-        <h1 style="font-size:clamp(2.4rem,5.4vw,4.2rem)">Let's talk.</h1>
-        <p class="lead" style="margin-top:18px">Ask a question, book a session, or invite me to speak. I'll get back to you soon.</p>
+        <h1 data-edit="contact.h11" style="font-size:clamp(2.4rem,5.4vw,4.2rem)">Let's talk.</h1>
+        <p data-edit="contact.p1" class="lead" style="margin-top:18px">Ask a question, book a session, or invite me to speak. I'll get back to you soon.</p>
         <ul class="reach">
           <li><svg aria-hidden="true"><use href="#arrow"/></svg><span>Email<br><a href="mailto:susan@serendipitoussynchronicities.com">susan@serendipitoussynchronicities.com</a></span></li>
           <li><svg aria-hidden="true"><use href="#pin"/></svg><span>In person in Boulder, Colorado, or on Zoom</span></li>
           <li><svg aria-hidden="true"><use href="#star"/></svg><span><a href="https://www.youtube.com/@SerendipitousSynchronicities" rel="noopener">Watch on YouTube</a></span></li>
         </ul>
-        <p class="note">Not sure what to book? <a class="arrow-link" href="readings.html#choose">Find your starting point <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        <p class="note">Not sure what to book? <a data-edit-link="contact.link1" class="arrow-link" href="readings.html#choose">Find your starting point <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
       </div>
       <form class="formcard" data-form="contact" novalidate>
         <div class="field"><label for="c-topic">What would you like?</label>
@@ -98,23 +98,23 @@
   <section class="stay pad">
     <div class="wrap grid">
       <div>
-        <h2>Start with a little gratitude</h2>
+        <h2 data-edit="contact.h21">Start with a little gratitude</h2>
         <div class="journal">
           <div class="cover" aria-hidden="true"><div>Happiness Starter Pack<span>30-Day Gratitude Journal</span></div></div>
           <div>
-            <p>A 30-day gratitude journal to help you notice what's already good. It's a simple way to begin.</p>
-            <a class="btn btn-ghost" href="shop.html">Get the journal <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <p data-edit="contact.p2">A 30-day gratitude journal to help you notice what's already good. It's a simple way to begin.</p>
+            <a data-edit-link="contact.link2" class="btn btn-ghost" href="shop.html">Get the journal <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
       <div>
-        <h2>Not ready to book? Stay in touch.</h2>
-        <p>Join my email list and get a free gift as a thank you.</p>
+        <h2 data-edit="contact.h22">Not ready to book? Stay in touch.</h2>
+        <p data-edit="contact.p3">Join my email list and get a free gift as a thank you.</p>
         <form class="inline-form" data-form="list">
           <div class="field"><label for="list-email">Your email</label><input id="list-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
           <button class="btn btn-primary" type="submit">Send my free gift</button>
         </form>
-        <p class="form-ok" data-ok="list" role="status">Thank you! Check your email soon.</p>
+        <p data-edit="contact.p4" class="form-ok" data-ok="list" role="status">Thank you! Check your email soon.</p>
       </div>
     </div>
   </section>
@@ -163,5 +163,6 @@
 
   (function(){var t=new URLSearchParams(location.search).get('topic');var s=document.getElementById('c-topic');if(t&&s){s.value=t}})();
 </script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

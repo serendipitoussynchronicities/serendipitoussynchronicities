@@ -276,7 +276,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
-<body>
+<body data-page="home">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -326,13 +326,13 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>Calm the climate within. <span class="warm">Change the world around you.</span></h1>
-        <p class="sub-line">No coincidence: a calmer you, a kinder world, a healing earth.</p>
-        <p class="what">Tarot, astrology, soul coaching, workshops and sanctuary horse sessions in Boulder.</p>
-        <p class="lead">I'm Susan Parker, a scientist turned spiritualist. I help you find calm, clarity and joy.</p>
+        <h1 data-edit="home.h11">Calm the climate within. <span class="warm">Change the world around you.</span></h1>
+        <p data-edit="home.p1" class="sub-line">No coincidence: a calmer you, a kinder world, a healing earth.</p>
+        <p data-edit="home.p2" class="what">Tarot, astrology, soul coaching, workshops and sanctuary horse sessions in Boulder.</p>
+        <p data-edit="home.p3" class="lead">I'm Susan Parker, a scientist turned spiritualist. I help you find calm, clarity and joy.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="#readings">Book a reading <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="arrow-link" href="#experiences">Meet the horses <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a data-edit-link="home.link1" class="btn btn-primary" href="#readings">Book a reading <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a data-edit-link="home.link2" class="arrow-link" href="#experiences">Meet the horses <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="false">
@@ -344,7 +344,7 @@
           <circle cx="320" cy="320" r="168" fill="#F4C542"/>
         </svg>
         <figure class="arch" style="margin:0">
-          <img class="photo" src="assets/photos/hero-susan-horse-dog.jpg" width="1000" height="1250" alt="Susan Parker smiling beside a palomino horse, with a white dog sitting in front">
+          <img data-edit-img="home.img1" class="photo" src="assets/photos/hero-susan-horse-dog.jpg" width="1000" height="1250" alt="Susan Parker smiling beside a palomino horse, with a white dog sitting in front">
         </figure>
       </div>
     </div>
@@ -363,23 +363,23 @@
   <!-- QUESTIONS -->
   <section class="questions pad" id="questions">
     <div class="wrap grid">
-      <h2>Questions people ask before they book</h2>
+      <h2 data-edit="home.h21">Questions people ask before they book</h2>
       <ul class="qa">
         <li>
-          <h3>Will this be too woo-woo?</h3>
-          <p>Maybe a little, and I'm okay with that! I'm a scientist first, so I bring a practical, grounded approach to everything I do. I'm also psychic, and sometimes messages come through from loved ones who have passed. A reading isn't a prediction machine. It's a space to hear your own questions more clearly, and sometimes to receive something unexpected. You don't have to believe in anything to find it useful.</p>
+          <h3 data-edit="home.h31">Will this be too woo-woo?</h3>
+          <p data-edit="home.p4">Maybe a little, and I'm okay with that! I'm a scientist first, so I bring a practical, grounded approach to everything I do. I'm also psychic, and sometimes messages come through from loved ones who have passed. A reading isn't a prediction machine. It's a space to hear your own questions more clearly, and sometimes to receive something unexpected. You don't have to believe in anything to find it useful.</p>
         </li>
         <li>
-          <h3>Am I going to hear something scary?</h3>
-          <p>No guaranteed predictions and no fortune-telling. We talk about what's on your heart, at a pace that feels good to you.</p>
+          <h3 data-edit="home.h32">Am I going to hear something scary?</h3>
+          <p data-edit="home.p5">No guaranteed predictions and no fortune-telling. We talk about what's on your heart, at a pace that feels good to you.</p>
         </li>
         <li>
-          <h3>I've never been around horses. Is it safe?</h3>
-          <p>All horse work is groundwork, and there's no riding. Guests who arrive nervous around animals often leave calmer and more confident.</p>
+          <h3 data-edit="home.h33">I've never been around horses. Is it safe?</h3>
+          <p data-edit="home.p6">All horse work is groundwork, and there's no riding. Guests who arrive nervous around animals often leave calmer and more confident.</p>
         </li>
         <li>
-          <h3>Is this therapy?</h3>
-          <p>No. I'm not a therapist. My work supports your wellness and doesn't replace medical or mental health care.</p>
+          <h3 data-edit="home.h34">Is this therapy?</h3>
+          <p data-edit="home.p7">No. I'm not a therapist. My work supports your wellness and doesn't replace medical or mental health care.</p>
         </li>
       </ul>
     </div>
@@ -388,13 +388,13 @@
   <!-- READINGS & COACHING -->
   <section class="offer dark pad on-dark" id="readings">
     <div class="wrap">
-      <h2>Not sure where to start? Tell me what you're after.</h2>
-      <p class="lead">Pick the one that sounds most like you. I'll point you to one thing.</p>
+      <h2 data-edit="home.h22">Not sure where to start? Tell me what you're after.</h2>
+      <p data-edit="home.p8" class="lead">Pick the one that sounds most like you. I'll point you to one thing.</p>
       <div class="finder">
         <div class="opts" id="o1" role="group" aria-label="What are you looking for?"></div>
         <div class="answer" id="a1" aria-live="polite"></div>
       </div>
-      <p class="sliding">I believe this work should be available to everyone who's called to it. If cost is a barrier, reach out. I offer a sliding scale, no explanation needed.</p>
+      <p data-edit="home.p9" class="sliding">I believe this work should be available to everyone who's called to it. If cost is a barrier, reach out. I offer a sliding scale, no explanation needed.</p>
     </div>
   </section>
 
@@ -404,40 +404,40 @@
       <div class="grid">
         <figure class="exp-art" style="margin:0">
           <div class="frame">
-            <img class="photo" src="assets/photos/susan-and-daisy.jpg" width="1000" height="1250" loading="lazy" alt="Susan Parker smiling with Daisy, a silver palomino sanctuary horse">
+            <img data-edit-img="home.img2" class="photo" src="assets/photos/susan-and-daisy.jpg" width="1000" height="1250" loading="lazy" alt="Susan Parker smiling with Daisy, a silver palomino sanctuary horse">
           </div>
         </figure>
         <div>
-          <h2>Hoofbeats &amp; Heartbeats <span class="sub">A horse sanctuary experience in Boulder</span></h2>
-          <p class="lead">Meet the sanctuary herd, learn their stories, groom them, and spend unhurried time bonding on the ground. No riding. All ages are welcome, babies included. Thirty minutes with a horse will change your life.</p>
+          <h2 data-edit="home.h23">Hoofbeats &amp; Heartbeats <span class="sub">A horse sanctuary experience in Boulder</span></h2>
+          <p data-edit="home.p10" class="lead">Meet the sanctuary herd, learn their stories, groom them, and spend unhurried time bonding on the ground. No riding. All ages are welcome, babies included. Thirty minutes with a horse will change your life.</p>
           <ul class="tickets">
-            <li>Spring through fall <b>$77 <small style="font:700 .9rem var(--body)">per person</small></b></li>
-            <li>Winter at the Sanctuary <b>$66 <small style="font:700 .9rem var(--body)">per person</small></b></li>
-            <li>Private group, up to 8 <b>$333</b></li>
+            <li data-edit="home.li1">Spring through fall <b>$77 <small style="font:700 .9rem var(--body)">per person</small></b></li>
+            <li data-edit="home.li2">Winter at the Sanctuary <b>$66 <small style="font:700 .9rem var(--body)">per person</small></b></li>
+            <li data-edit="home.li3">Private group, up to 8 <b>$333</b></li>
           </ul>
-          <p class="weather">If it's too icy or cold, we reschedule at no charge.</p>
+          <p data-edit="home.p11" class="weather">If it's too icy or cold, we reschedule at no charge.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="#contact" style="background:var(--navy);color:var(--cream)">Book the experience <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="arrow-link" href="https://www.airbnb.com/experiences/6319666" rel="noopener">Also on Airbnb <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="arrow-link" href="https://www.viator.com/tours/Boulder/Meet-Groom-and-Bond-with-Sanctuary-Horses-in-Boulder/d22773-5671202P1" rel="noopener">Also on Viator <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a data-edit-link="home.link3" class="btn btn-primary" href="#contact" style="background:var(--navy);color:var(--cream)">Book the experience <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a data-edit-link="home.link4" class="arrow-link" href="https://www.airbnb.com/experiences/6319666" rel="noopener">Also on Airbnb <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a data-edit-link="home.link5" class="arrow-link" href="https://www.viator.com/tours/Boulder/Meet-Groom-and-Bond-with-Sanctuary-Horses-in-Boulder/d22773-5671202P1" rel="noopener">Also on Viator <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
       <div class="quotes">
-        <figure><blockquote>“I walked away from the experience quite calmer than I arrived.”</blockquote><figcaption>Sabrina, Oklahoma City. Airbnb review</figcaption></figure>
-        <figure><blockquote>“The horses chose US, which was special.”</blockquote><figcaption>Beth, Keokuk. Airbnb review</figcaption></figure>
-        <figure><blockquote>“Susan was incredibly patient, kind, and supportive.”</blockquote><figcaption>Iko. Airbnb review</figcaption></figure>
+        <figure><blockquote data-edit="home.blockquote1">“I walked away from the experience quite calmer than I arrived.”</blockquote><figcaption data-edit="home.figcaption1">Sabrina, Oklahoma City. Airbnb review</figcaption></figure>
+        <figure><blockquote data-edit="home.blockquote2">“The horses chose US, which was special.”</blockquote><figcaption data-edit="home.figcaption2">Beth, Keokuk. Airbnb review</figcaption></figure>
+        <figure><blockquote data-edit="home.blockquote3">“Susan was incredibly patient, kind, and supportive.”</blockquote><figcaption data-edit="home.figcaption3">Iko. Airbnb review</figcaption></figure>
       </div>
-      <figure class="strip"><img src="assets/photos/herd.jpg" width="1600" height="1000" loading="lazy" alt="The Daisy Chain Sanctuary herd standing in a green pasture with the Boulder foothills behind"><figcaption>The sanctuary herd</figcaption></figure>
+      <figure class="strip"><img data-edit-img="home.img3" src="assets/photos/herd.jpg" width="1600" height="1000" loading="lazy" alt="The Daisy Chain Sanctuary herd standing in a green pasture with the Boulder foothills behind"><figcaption data-edit="home.figcaption4">The sanctuary herd</figcaption></figure>
     </div>
   </section>
 
   <!-- VALUES -->
   <section class="values pad on-dark" id="values">
     <div class="wrap">
-      <h2>C.L.I.M.A.T.E.: our seven guiding values</h2>
-      <p class="tag">Calm the climate. Heal the earth. Heal ourselves.</p>
-      <p class="circle-line">Horses eat grass and poop dirt, and that's how healing works: in circles. Grass to horse, horse to soil, soil to grass. The climate we create within ourselves shapes how we treat each other and the earth we share. These seven values are how we tend that circle.</p>
+      <h2 data-edit="home.h24">C.L.I.M.A.T.E.: our seven guiding values</h2>
+      <p data-edit="home.p12" class="tag">Calm the climate. Heal the earth. Heal ourselves.</p>
+      <p data-edit="home.p13" class="circle-line">Horses eat grass and poop dirt, and that's how healing works: in circles. Grass to horse, horse to soil, soil to grass. The climate we create within ourselves shapes how we treat each other and the earth we share. These seven values are how we tend that circle.</p>
       <div class="stage" aria-live="polite">
         <div class="big" id="eb" aria-hidden="true"></div>
         <div class="txt">
@@ -445,7 +445,7 @@
           <p id="ed"></p>
           <div class="arrows"><button class="arr" id="el" type="button" aria-label="Previous value"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#arrow"/></svg></button><button class="arr" id="er" type="button" aria-label="Next value"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
         </div>
-        <figure class="vpic"><img id="ep" src="https://images.unsplash.com/photo-1510715662615-65788376766c?w=800&h=1000&fit=crop&q=75&auto=format" width="800" height="1000" alt=""></figure>
+        <figure class="vpic"><img data-edit-img="home.img4" id="ep" src="https://images.unsplash.com/photo-1510715662615-65788376766c?w=800&h=1000&fit=crop&q=75&auto=format" width="800" height="1000" alt=""></figure>
       </div>
       <div class="steps" id="es" role="group" aria-label="Choose a value"></div>
     </div>
@@ -455,10 +455,10 @@
   <section class="speak pad" id="speaking">
     <div class="wrap grid">
       <div>
-        <h2>Bring a talk to your group</h2>
-        <p class="lead">Talks on happiness, purpose and what horses teach us about worth and connection, drawn from my journey from scientist to spiritualist.</p>
-        <p class="who">I speak to schools, business and networking groups, corporate teams, wellness and women's retreats, nonprofits and conferences. Speaking fees are available on request.</p>
-        <a class="btn btn-primary" href="#contact">Ask about a talk <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h2 data-edit="home.h25">Bring a talk to your group</h2>
+        <p data-edit="home.p14" class="lead">Talks on happiness, purpose and what horses teach us about worth and connection, drawn from my journey from scientist to spiritualist.</p>
+        <p data-edit="home.p15" class="who">I speak to schools, business and networking groups, corporate teams, wellness and women's retreats, nonprofits and conferences. Speaking fees are available on request.</p>
+        <a data-edit-link="home.link6" class="btn btn-primary" href="#contact">Ask about a talk <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <ul class="topics" aria-label="Talk topics">
         <li><svg aria-hidden="true"><use href="#star"/></svg>Being happier, with my Happy for No Reason training</li>
@@ -468,22 +468,22 @@
         <li><svg aria-hidden="true"><use href="#star"/></svg>Gratitude as a daily practice</li>
       </ul>
     </div>
-    <div class="wrap"><figure class="strip"><img src="assets/photos/workshop.jpg" width="1600" height="700" loading="lazy" alt="A gathering at the sanctuary with a fire, and a horse grazing in the pasture behind"><figcaption>Gathering at the sanctuary</figcaption></figure></div>
+    <div class="wrap"><figure class="strip"><img data-edit-img="home.img5" src="assets/photos/workshop.jpg" width="1600" height="700" loading="lazy" alt="A gathering at the sanctuary with a fire, and a horse grazing in the pasture behind"><figcaption data-edit="home.figcaption5">Gathering at the sanctuary</figcaption></figure></div>
   </section>
 
   <!-- ABOUT + DAISY CHAIN -->
   <section class="about pad" id="about">
     <div class="wrap grid">
       <figure class="arch" style="margin:0">
-        <img class="photo" src="assets/photos/susan-portrait.jpg" width="900" height="1125" loading="lazy" alt="Portrait of Susan Parker smiling in a teal blouse">
+        <img data-edit-img="home.img6" class="photo" src="assets/photos/susan-portrait.jpg" width="900" height="1125" loading="lazy" alt="Portrait of Susan Parker smiling in a teal blouse">
       </figure>
       <div>
-        <h2>Hi, I'm Susan.</h2>
-        <p class="lead">I'm a scientist turned spiritualist and a Certified Happy for No Reason Trainer. Daisy, a sanctuary horse, taught me that your worth isn't tied to how useful you are. That idea shapes everything I offer. My goal is to help you find your way to your own inner peace and happiness.</p><p class="support">No coincidence: a calmer you, a kinder world, a healing earth.</p>
-        <a class="arrow-link" href="about.html">Read my story <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h2 data-edit="home.h26">Hi, I'm Susan.</h2>
+        <p data-edit="home.p16" class="lead">I'm a scientist turned spiritualist and a Certified Happy for No Reason Trainer. Daisy, a sanctuary horse, taught me that your worth isn't tied to how useful you are. That idea shapes everything I offer. My goal is to help you find your way to your own inner peace and happiness.</p><p data-edit="home.p17" class="support">No coincidence: a calmer you, a kinder world, a healing earth.</p>
+        <a data-edit-link="home.link7" class="arrow-link" href="about.html">Read my story <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <div class="daisy">
           <strong>Part of every horse session goes to Daisy Chain Sanctuary</strong> to care for the herd.
-          <br><a class="arrow-link" style="margin-top:10px" href="https://daisychainsanctuary.org" rel="noopener">Visit Daisy Chain Sanctuary <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <br><a data-edit-link="home.link8" class="arrow-link" style="margin-top:10px" href="https://daisychainsanctuary.org" rel="noopener">Visit Daisy Chain Sanctuary <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </div>
@@ -493,18 +493,18 @@
   <section class="stay pad" id="stay">
     <div class="wrap freebie">
       <figure class="freebie-cover">
-        <img src="assets/free-gift-cover.png" alt="Cover of The Daisy Reflection, a free guide from Susan Parker" width="560" height="725" loading="lazy">
+        <img data-edit-img="home.img7" src="assets/free-gift-cover.png" alt="Cover of The Daisy Reflection, a free guide from Susan Parker" width="560" height="725" loading="lazy">
       </figure>
       <div class="freebie-copy">
-        <p class="kicker">A free gift from Susan</p>
-        <h2>The Daisy Reflection</h2>
-        <p class="lead">A short guide to remembering that you are worth more than what you do. It has five honest questions, one small practice and the story of the horse who taught me.</p>
-        <p>Join my email list and it's yours.</p>
+        <p data-edit="home.p18" class="kicker">A free gift from Susan</p>
+        <h2 data-edit="home.h27">The Daisy Reflection</h2>
+        <p data-edit="home.p19" class="lead">A short guide to remembering that you are worth more than what you do. It has five honest questions, one small practice and the story of the horse who taught me.</p>
+        <p data-edit="home.p20">Join my email list and it's yours.</p>
         <form class="inline-form" data-form="list">
           <div class="field"><label for="list-email">Your email</label><input id="list-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
           <button class="btn btn-primary" type="submit">Send my free guide</button>
         </form>
-        <p class="form-ok" data-ok="list" role="status">Thank you! Check your email soon.</p>
+        <p data-edit="home.p21" class="form-ok" data-ok="list" role="status">Thank you! Check your email soon.</p>
       </div>
     </div>
   </section>
@@ -513,8 +513,8 @@
   <section class="contact pad on-dark" id="contact">
     <div class="wrap grid">
       <div>
-        <h2>Let's talk</h2>
-        <p class="lead">Ask a question, book a session, or invite me to speak. I'll get back to you soon.</p>
+        <h2 data-edit="home.h28">Let's talk</h2>
+        <p data-edit="home.p22" class="lead">Ask a question, book a session, or invite me to speak. I'll get back to you soon.</p>
         <address>
           <a href="mailto:susan@serendipitoussynchronicities.com">susan@serendipitoussynchronicities.com</a><br>
           <a href="https://www.youtube.com/@SerendipitousSynchronicities" rel="noopener">Watch on YouTube</a>
@@ -625,5 +625,6 @@
   });
 
   </script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

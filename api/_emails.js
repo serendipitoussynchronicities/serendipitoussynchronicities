@@ -139,4 +139,4 @@ const EMAILS = [
   },
 ];
 
-module.exports = { EMAILS, shell, esc };
+export { EMAILS, shell, esc };

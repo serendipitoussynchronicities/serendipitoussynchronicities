@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
-<body>
+<body data-page="blog">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -63,9 +63,9 @@
 
   <section class="phero blog-top">
     <div class="wrap">
-      <p class="sub">The blog</p>
-      <h1>Notes from <span class="warm">the pasture.</span></h1>
-      <p class="lead">Stories and reflections on calm, clarity and joy, and what the horses keep teaching me.</p>
+      <p data-edit="blog.p1" class="sub">The blog</p>
+      <h1 data-edit="blog.h11">Notes from <span class="warm">the pasture.</span></h1>
+      <p data-edit="blog.p2" class="lead">Stories and reflections on calm, clarity and joy, and what the horses keep teaching me.</p>
     </div>
   </section>
 
@@ -98,15 +98,15 @@
   <section class="band band-form pad" id="join">
     <svg class="band-sun" viewBox="-230 -230 460 460" aria-hidden="true"><circle r="135" fill="#F28C38"/><circle r="100" fill="#F4C542"/><g stroke="#F28C38" stroke-width="8" stroke-linecap="round"><line x1="150.0" y1="0.0" x2="215.0" y2="0.0"/><line x1="144.9" y1="38.8" x2="178.7" y2="47.9"/><line x1="129.9" y1="75.0" x2="186.2" y2="107.5"/><line x1="106.1" y1="106.1" x2="130.8" y2="130.8"/><line x1="75.0" y1="129.9" x2="107.5" y2="186.2"/><line x1="38.8" y1="144.9" x2="47.9" y2="178.7"/><line x1="0.0" y1="150.0" x2="0.0" y2="215.0"/><line x1="-38.8" y1="144.9" x2="-47.9" y2="178.7"/><line x1="-75.0" y1="129.9" x2="-107.5" y2="186.2"/><line x1="-106.1" y1="106.1" x2="-130.8" y2="130.8"/><line x1="-129.9" y1="75.0" x2="-186.2" y2="107.5"/><line x1="-144.9" y1="38.8" x2="-178.7" y2="47.9"/><line x1="-150.0" y1="0.0" x2="-215.0" y2="0.0"/><line x1="-144.9" y1="-38.8" x2="-178.7" y2="-47.9"/><line x1="-129.9" y1="-75.0" x2="-186.2" y2="-107.5"/><line x1="-106.1" y1="-106.1" x2="-130.8" y2="-130.8"/><line x1="-75.0" y1="-129.9" x2="-107.5" y2="-186.2"/><line x1="-38.8" y1="-144.9" x2="-47.9" y2="-178.7"/><line x1="-0.0" y1="-150.0" x2="-0.0" y2="-215.0"/><line x1="38.8" y1="-144.9" x2="47.9" y2="-178.7"/><line x1="75.0" y1="-129.9" x2="107.5" y2="-186.2"/><line x1="106.1" y1="-106.1" x2="130.8" y2="-130.8"/><line x1="129.9" y1="-75.0" x2="186.2" y2="-107.5"/><line x1="144.9" y1="-38.8" x2="178.7" y2="-47.9"/></g></svg>
     <div class="wrap">
-      <div><h2>Get new posts in your inbox.</h2><p>Join the email list and get The Daisy Reflection, a free guide from Susan.</p></div>
+      <div><h2 data-edit="blog.h21">Get new posts in your inbox.</h2><p data-edit="blog.p3">Join the email list and get The Daisy Reflection, a free guide from Susan.</p></div>
       <div class="band-signup gift">
-        <img class="gift-cover" src="assets/free-gift-cover.png" alt="Cover of The Daisy Reflection, a free guide from Susan" width="160" height="207" loading="lazy">
+        <img data-edit-img="blog.img1" class="gift-cover" src="assets/free-gift-cover.png" alt="Cover of The Daisy Reflection, a free guide from Susan" width="160" height="207" loading="lazy">
         <div>
         <form class="inline-form" data-form="blog-list">
           <div class="field"><label for="blog-email">Your email</label><input id="blog-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
           <button class="btn btn-primary" type="submit">Send my free gift</button>
         </form>
-        <p class="form-ok" data-ok="blog-list" role="status">Thank you! Check your email soon.</p>
+        <p data-edit="blog.p4" class="form-ok" data-ok="blog-list" role="status">Thank you! Check your email soon.</p>
         </div>
       </div>
     </div>
@@ -155,5 +155,6 @@
   });
 
   </script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

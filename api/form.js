@@ -10,7 +10,7 @@
 //   MAILING_ADDRESS  Susan's mailing address for the email footer
 //   YOUTUBE_URL      optional, defaults to her channel
 
-const { EMAILS, esc } = require('./_emails');
+import { EMAILS, esc } from './_emails.js';
 
 const RESEND = 'https://api.resend.com/emails';
 const LIST_FORMS = new Set(['list', 'blog-list']);
@@ -25,7 +25,7 @@ async function send(payload) {
   return r.json();
 }
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
 

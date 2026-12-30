@@ -1,3 +1,6 @@
 node_modules
 .vercel
 .env*
+.editor-dev
+.editor-dev-*
+test-results
