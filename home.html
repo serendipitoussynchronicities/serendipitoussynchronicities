@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Serendipitous Synchronicities | Tarot, Astrology and Soul Guidance with Susan Parker</title>
+<meta name="description" content="Tarot, natal chart readings, soul coaching and horse experiences in Boulder, Colorado, with Susan Parker, a scientist turned spiritualist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FDF1E2; --cream-2:#F7E2C6;
+    --teal:#0E8C9B; --teal-deep:#0B5E69; --teal-mist:#BCE3E8;
+    --orange:#F28C38; --orange-deep:#A8500A;
+    --yellow:#F4C542;
+    --navy:#6A0DAD; --navy-deep:#4A0B78; --muted:#5B2F8A;
+    --display:'Fraunces',Georgia,serif; --body:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scrollbar-color:var(--orange) var(--cream-2)}
+  body{margin:0;background:var(--cream);color:var(--navy);font-family:var(--body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;caret-color:var(--orange)}
+  ::selection{background:var(--yellow);color:var(--navy)}
+  ::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:var(--cream-2)}::-webkit-scrollbar-thumb{background:var(--orange);border-radius:8px;border:3px solid var(--cream-2)}
+  img,svg{max-width:100%}
+  a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+  :focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
+  .on-dark :focus-visible,.dark :focus-visible{outline-color:var(--yellow)}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+  h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+  h1{font-size:clamp(2.6rem,6.4vw,5.2rem);font-weight:780;letter-spacing:-.025em}
+  h2{font-size:clamp(2rem,4.2vw,3.2rem)}
+  h3{font-size:1.45rem;line-height:1.25}
+  p{margin:0 0 1em;text-wrap:pretty}
+  .lead{font-size:clamp(1.15rem,1.6vw,1.3rem);max-width:34em}
+  section{position:relative}
+  .pad{padding:clamp(72px,9vw,128px) 0}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;font:800 1rem/1 var(--body);padding:17px 28px;border-radius:999px;border:2px solid var(--navy);text-decoration:none;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s}
+  .btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+  .btn-primary{background:var(--orange);color:var(--navy-deep);box-shadow:0 10px 22px -10px rgba(74,11,120,.45)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 26px -10px rgba(74,11,120,.5)}
+  .btn-primary:hover svg{transform:translateX(4px)}
+  .btn-ghost{background:transparent;color:var(--navy)}
+  .btn-ghost:hover{background:var(--navy);color:var(--cream)}
+  .on-dark .btn-ghost{color:var(--cream);border-color:var(--cream)}
+  .on-dark .btn-ghost:hover{background:var(--cream);color:var(--navy)}
+  .on-dark .btn-primary,.on-dark .btn-primary:hover{box-shadow:none}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .arrow-link{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+  .arrow-link svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+  .arrow-link:hover svg{transform:translateX(4px)}
+
+  /* nav */
+  header.site{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid rgba(106,13,173,.14)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
+  .brand img{width:auto;height:56px;flex:none;display:block}
+  .brand span{font:700 1.2rem/1.05 var(--display);letter-spacing:-.01em}
+  .brand small{display:block;font:700 .8rem/1 var(--body);letter-spacing:.02em;color:var(--muted);margin-top:3px}
+  .links{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);list-style:none;margin:0;padding:0}
+  .links a{text-decoration:none;font-weight:700;font-size:.98rem;padding:8px 2px;position:relative}
+  .links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .links a:not(.btn):hover::after{transform:scaleX(1)}
+  .links .btn{padding:12px 20px;font-size:.95rem}
+  .menu{display:none;background:none;border:2px solid var(--navy);color:var(--navy);border-radius:999px;padding:10px 16px;font:800 .95rem var(--body);cursor:pointer}
+  @media (max-width:900px){
+    .menu{display:inline-block}
+    .links{position:absolute;left:0;right:0;top:76px;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);border-bottom:1px solid rgba(106,13,173,.14);padding:8px clamp(20px,4vw,40px) 20px;display:none}
+    .links.open{display:flex}
+    .links a{padding:14px 2px;border-bottom:1px solid rgba(106,13,173,.1)}
+    .links li:last-child a{border:2px solid var(--navy);margin-top:14px;justify-content:center}
+  }
+
+  /* hero */
+  .hero{overflow:hidden;padding:clamp(24px,3vw,44px) 0 0}
+  .hero h1{font-size:clamp(2rem,3.2vw,2.75rem);line-height:1.1;text-wrap:balance}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center}
+  .hero h1 .warm{color:#D9640A;display:block}
+  .hero .sub-line{margin:12px 0 0;font:600 clamp(.95rem,1.3vw,1.1rem)/1.4 var(--display);font-style:italic;color:var(--navy)}
+  .hero .what{font:700 clamp(1.2rem,2vw,1.55rem)/1.3 var(--body);color:var(--teal-deep);margin:14px 0 6px}
+  .hero .lead{margin:0 0 22px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .hero-art{position:relative;min-height:clamp(340px,38vw,500px)}
+  .sun{position:absolute;right:-14%;top:-4%;width:112%;aspect-ratio:1;z-index:0;animation:rise 2.2s var(--ease) both}
+  .sun .rays{transform-origin:320px 320px;animation:spin 140s linear infinite}
+  @keyframes rise{from{transform:translateY(34%);opacity:.0}to{transform:none;opacity:1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .arch{position:absolute;z-index:1;left:12%;right:12%;bottom:0;top:12%;border-radius:999px 999px 18px 18px;background:var(--teal-mist);border:3px solid var(--navy);overflow:hidden;display:grid;place-items:end center;box-shadow:0 30px 50px -28px rgba(74,11,120,.55)}
+  .arch svg.seed{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  .arch figcaption{position:relative;font-weight:700;font-size:.9rem;color:var(--navy);background:var(--cream);border:2px solid var(--navy);border-radius:999px;padding:8px 16px;margin:0 12px 22px;text-align:center}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-art{min-height:380px;max-width:480px;width:100%;margin:10px auto 0}
+    .sun{right:-20%;width:130%}
+  }
+  .facts{background:var(--teal-deep);color:var(--cream);margin-top:clamp(20px,3vw,40px);position:relative}
+  .facts::before{content:"";position:absolute;left:0;right:0;top:-39px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath fill='%230B5E69' d='M0 40 C 240 0, 480 0, 720 24 S 1200 40, 1440 6 L1440 40Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+  .facts{padding:26px 0 30px}
+  .facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);font-weight:700;font-size:.95rem;line-height:1.35;text-align:center}
+  .facts li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px clamp(10px,2vw,28px);border-left:1px solid rgba(252,240,224,.28)}
+  .facts li:first-child{border-left:0}
+  .facts li a{color:var(--cream);text-underline-offset:3px}
+  .facts li svg{width:38px;height:38px;padding:9px;border-radius:50%;background:rgba(244,197,66,.18);color:var(--yellow);flex:none}
+  @media (max-width:760px){.facts ul{grid-template-columns:1fr 1fr;gap:22px 0}.facts li:nth-child(3){border-left:0}}
+
+  /* questions */
+  .questions .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,96px);align-items:start}
+  .questions h2{position:sticky;top:110px}
+  .qa{list-style:none;margin:0;padding:0}
+  .qa li{padding:28px 0;border-top:2px solid var(--navy)}
+  .qa li:last-child{border-bottom:2px solid var(--navy)}
+  .qa h3{margin-bottom:8px}
+  .qa p{margin:0;max-width:38em}
+  @media (max-width:860px){.questions .grid{grid-template-columns:1fr}.questions h2{position:static}}
+
+  /* offerings */
+  .dark{background:var(--teal-deep);color:var(--cream)}
+  .offer h2{max-width:16em}
+  .offer .lead{margin:14px 0 0;max-width:34em}
+  .finder{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,80px);margin-top:clamp(32px,4vw,52px);align-items:start}
+  .finder .opts{display:grid;gap:12px}
+  .finder .opt{text-align:left;background:transparent;color:var(--cream);border:2px solid var(--cream);border-radius:16px;padding:18px 22px;font:700 1.2rem/1.35 var(--display);cursor:pointer;transition:background .3s,color .3s}
+  .finder .opt:hover{background:rgba(253,241,226,.14)}
+  .finder .opt[aria-pressed=true]{background:var(--cream);color:var(--navy)}
+  .finder .answer{background:var(--cream);color:var(--navy);border-radius:24px;padding:clamp(26px,3.5vw,44px);min-height:380px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .finder .answer .for{font-weight:800;color:var(--orange-deep);margin:0}
+  .finder .answer h3{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800}
+  .finder .answer p{margin:0}
+  .finder .answer .price{font:800 2.2rem/1 var(--display)}
+  .finder .answer .price small{font:700 .95rem var(--body);margin-left:8px}
+  .finder .answer .btn{align-self:flex-start;margin-top:8px;border-color:var(--navy)}
+  .finder .answer.fade>*{animation:vfade .5s var(--ease) both}
+  .sliding{margin-top:clamp(28px,4vw,44px);font-size:1.02rem;max-width:36em}
+  @media (max-width:860px){.finder{grid-template-columns:1fr}.finder .answer{min-height:0}}
+
+  /* experience */
+  .exp{background:var(--teal-mist);color:var(--navy);overflow:hidden}
+  .exp .tickets b{color:var(--orange-deep)}
+  .exp .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,88px);align-items:center}
+  .exp-art{position:relative;aspect-ratio:4/5;max-width:460px;width:100%}
+  .exp-art .frame{position:absolute;inset:0;border-radius:999px 999px 18px 18px;background:var(--cream);border:3px solid var(--navy);display:grid;place-items:end center;overflow:hidden;box-shadow:0 30px 50px -28px rgba(74,11,120,.6)}
+  .exp-art .frame svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+  .exp-art .frame figcaption{position:relative;font-weight:700;font-size:.9rem;background:var(--yellow);border:2px solid var(--navy);border-radius:999px;padding:8px 16px;margin:0 12px 22px;text-align:center}
+  .exp h2 .sub{display:block;font:700 1.25rem/1.3 var(--body);margin-top:12px;letter-spacing:0}
+  .exp .lead{margin:22px 0 24px}
+  .tickets{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px;max-width:34em}
+  .tickets li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;background:var(--cream);border:2px solid var(--navy);border-radius:14px;padding:14px 18px}
+  .tickets b{font:780 1.5rem/1 var(--display);white-space:nowrap}
+  .weather{font-size:.98rem;margin-bottom:26px;max-width:34em}
+  .quotes{margin-top:clamp(44px,6vw,80px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px)}
+  .quotes figure{margin:0;padding:18px 0 0;border-top:1px solid var(--navy)}
+  .quotes blockquote{margin:0;font:600 1.35rem/1.35 var(--display);letter-spacing:-.01em}
+  .quotes figcaption{margin-top:12px;font-weight:700;font-size:.95rem}
+  @media (max-width:900px){.exp .grid{grid-template-columns:1fr}.exp-art{max-width:380px;margin:0 auto}.quotes{grid-template-columns:1fr}}
+
+  /* photos */
+  .arch img.photo,.exp-art .frame img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .arch img.photo{object-position:50% 22%}
+  .exp-art .frame img.photo{object-position:62% 30%}
+  .strip{margin:clamp(40px,5vw,72px) 0 0;border-radius:18px;overflow:hidden;border:3px solid var(--navy);position:relative;box-shadow:0 30px 50px -30px rgba(74,11,120,.55)}
+  .strip img{display:block;width:100%;height:clamp(220px,34vw,460px);object-fit:cover}
+  .strip figcaption{position:absolute;left:16px;bottom:16px;background:var(--cream);color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem}
+
+  .pkg{margin-top:26px;padding:20px 22px;border-radius:16px;background:var(--cream);border:1px solid rgba(106,13,173,.22);max-width:34em}
+  .pkg h4{font:700 1.25rem/1.25 var(--display);margin:0 0 8px}
+  .pkg p{margin:0 0 12px;font-size:1rem}
+  .pkg .price{margin:16px 0 0;font-size:1.7rem}
+  .support{margin-top:14px;font:600 1.1rem/1.4 var(--display);font-style:italic}
+  .reach a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  /* values */
+  .values{background:var(--navy);color:var(--cream)}
+  .values h2{margin-bottom:14px;max-width:16em}
+  .values .tag{font:700 1.4rem/1.3 var(--display);color:var(--yellow);margin-bottom:22px}
+  .values .circle-line{max-width:38em}
+  .values .stage{margin-top:clamp(36px,5vw,60px);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(240px,.8fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:300px}
+  .values .big{font:800 clamp(7rem,15vw,13rem)/.8 var(--display);color:var(--yellow);min-width:.7em}
+  .values .txt h3{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800}
+  .values .txt p{font-size:1.3rem;margin:14px 0 26px;max-width:22em}
+  .values .arrows{display:flex;gap:10px}
+  .values .arr{width:52px;height:52px;border-radius:50%;border:2px solid var(--cream);background:none;color:var(--cream);display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s}
+  .values .arr svg{width:20px;height:20px}
+  .values .arr:hover{background:var(--cream);color:var(--navy)}
+  .values .steps{display:flex;gap:8px;margin-top:clamp(28px,4vw,48px);flex-wrap:wrap}
+  .values .steps button{background:none;border:2px solid rgba(253,241,226,.55);color:var(--cream);width:46px;height:46px;border-radius:50%;font:800 1.1rem var(--display);cursor:pointer;transition:background .3s}
+  .values .steps button:hover{background:rgba(253,241,226,.14)}
+  .values .steps button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+  .values .fade{animation:vfade .5s var(--ease)}@keyframes vfade{from{opacity:0;transform:translateY(10px)}}
+  .values .vpic{margin:0;position:relative;aspect-ratio:4/5;width:100%;max-width:400px;justify-self:end;border-radius:999px 999px 18px 18px;overflow:hidden;border:3px solid var(--cream);background:var(--navy-deep)}
+  .values .vpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  @media (max-width:1000px){.values .stage{grid-template-columns:auto minmax(0,1fr)}.values .vpic{grid-column:1/-1;justify-self:start;max-width:340px}}
+  @media (max-width:700px){.values .stage{grid-template-columns:1fr;min-height:0}.values .big{font-size:6rem}.values .vpic{max-width:300px}}
+  @media (max-width:520px){.values .steps{flex-wrap:nowrap;gap:6px}.values .steps button{flex:1 1 0;min-width:0;width:auto;max-width:46px;height:auto;aspect-ratio:1;font-size:.95rem}}
+
+  /* speaking */
+  .speak .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,88px)}
+  .speak h2{margin-bottom:20px}
+  .topics{list-style:none;margin:0;padding:0}
+  .topics li{padding:16px 0;border-top:1px solid rgba(106,13,173,.3);font-weight:700;font-size:1.12rem;display:flex;gap:14px;align-items:baseline}
+  .topics li:last-child{border-bottom:1px solid rgba(106,13,173,.3)}
+  .topics svg{width:16px;height:16px;color:var(--orange-deep);flex:none;transform:translateY(2px)}
+  .who{margin:26px 0 28px}
+  @media (max-width:860px){.speak .grid{grid-template-columns:1fr}}
+
+  /* about */
+  .about{background:var(--yellow);color:var(--navy)}
+  .about .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,88px);align-items:center}
+  .about .arch{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;aspect-ratio:4/5;max-width:420px;background:var(--cream);box-shadow:0 30px 50px -28px rgba(74,11,120,.5);display:grid}
+  .about h2{margin-bottom:20px}
+  .about .daisy{margin-top:30px;padding-top:24px;border-top:2px solid var(--navy);font-size:1.02rem}
+  @media (max-width:860px){.about .grid{grid-template-columns:1fr}.about .arch{max-width:340px;margin:0 auto}}
+
+  /* shop + list */
+  .stay{background:var(--cream-2)}
+  .stay .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+  .stay h2{margin-bottom:16px;font-size:clamp(1.8rem,3.4vw,2.6rem)}
+  .journal{display:flex;gap:22px;align-items:flex-start}
+  .journal .cover{flex:none;width:112px;aspect-ratio:3/4;border-radius:10px 14px 14px 10px;background:var(--teal-deep);border:3px solid var(--navy);display:grid;place-items:center;color:var(--cream);font:700 1.1rem/1.15 var(--display);text-align:center;padding:10px;box-shadow:8px 12px 20px -10px rgba(74,11,120,.55)}
+  .journal .cover span{display:block;color:var(--yellow);font-size:.9rem;margin-top:6px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+  .field label{font-weight:800;font-size:.95rem}
+  .field input,.field textarea{font:inherit;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:12px;padding:14px 16px;width:100%}
+  .field input::placeholder,.field textarea::placeholder{color:#7B5A9E}
+  .field input:focus,.field textarea:focus{outline:3px solid var(--orange);outline-offset:2px}
+  .form-ok{display:none;margin-top:14px;font-weight:800}
+  .form-ok.show{display:block}
+  .inline-form{display:flex;gap:10px;flex-wrap:wrap}
+  .inline-form .field{flex:1 1 220px;margin:0}
+  .inline-form .btn{align-self:flex-end}
+  @media (max-width:860px){.stay .grid{grid-template-columns:1fr}}
+
+  /* contact + footer */
+  .contact{background:var(--navy);color:var(--cream)}
+  .contact .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,88px)}
+  .contact h2{margin-bottom:18px}
+  .contact .field label{color:var(--cream)}
+  .contact .field input,.contact .field textarea{border-color:var(--cream)}
+  .contact .btn-primary{border-color:var(--cream)}
+  .contact address{font-style:normal;margin-top:24px}
+  .contact address a{font-weight:800}
+  footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.16);color:var(--cream);padding:34px 0 44px;font-size:.95rem}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px}
+  .foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+  .foot a{text-decoration:none;font-weight:700}
+  .foot a:hover{text-decoration:underline}
+  .disclaimer{margin:22px 0 0;max-width:62em;color:#E6DAF0;font-size:.9rem}
+  @media (max-width:860px){.contact .grid{grid-template-columns:1fr}}
+
+  /* entrance, once, on the hero only */
+  .hero h1,.hero .sub-line,.hero .lead,.hero .cta{animation:up 1s var(--ease) both}
+  .hero .lead{animation-delay:.12s}.hero .cta{animation-delay:.24s}
+  @keyframes up{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+
+.gift{display:flex;gap:clamp(18px,3vw,32px);align-items:flex-start}
+.gift-cover{flex:none;width:clamp(120px,13vw,170px);height:auto;border-radius:6px 12px 12px 6px;border:2px solid var(--navy);box-shadow:10px 14px 0 -2px rgba(74,11,120,.18),0 18px 30px -16px rgba(74,11,120,.5);transform:rotate(-2.5deg)}
+.gift > div{flex:1 1 0;min-width:0}
+@media (max-width:560px){.gift{flex-direction:column}.gift-cover{width:150px}}
+
+.freebie{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,7vw,100px);align-items:center}
+.freebie-cover{margin:0;justify-self:center;position:relative}
+.freebie-cover img{position:relative;z-index:1;display:block;width:clamp(240px,28vw,380px);height:auto;border-radius:6px 14px 14px 6px;border:3px solid var(--navy);box-shadow:14px 18px 0 -2px rgba(74,11,120,.2),0 28px 44px -20px rgba(74,11,120,.55);transform:rotate(-3deg)}
+.freebie-copy .kicker{font:800 .85rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep);margin:0 0 14px}
+.freebie-copy h2{margin:0 0 16px;font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.freebie-copy .lead{margin:0 0 12px;max-width:30em}
+.freebie-copy>p:not(.lead):not(.kicker):not(.form-ok){margin:0 0 20px;font-weight:700}
+.freebie-copy .inline-form{max-width:520px}
+@media (max-width:860px){.freebie{grid-template-columns:1fr}.freebie-cover{margin-bottom:14px}}
+</style>
+<link rel="icon" type="image/png" href="assets/logo-icon-v2.png">
+<link rel="apple-touch-icon" href="assets/logo-icon-v2.png">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.4 6.1 6.6.5-5 4.3 1.6 6.4L12 16.3 6.4 19.8 8 13.4 3 9.1l6.6-.5z" fill="currentColor"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="currentColor"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19c3-4 6-7 10-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="seedmark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="17" fill="#F4C542"/>
+      <g fill="none" stroke="#6A0DAD" stroke-width="4">
+        <circle cx="50" cy="50" r="17"/><circle cx="50" cy="33" r="17"/><circle cx="64.72" cy="41.5" r="17"/>
+        <circle cx="64.72" cy="58.5" r="17"/><circle cx="50" cy="67" r="17"/><circle cx="35.28" cy="58.5" r="17"/><circle cx="35.28" cy="41.5" r="17"/>
+      </g>
+    </symbol>
+    <symbol id="seedfaint" viewBox="0 0 200 200">
+      <g fill="none" stroke="#6A0DAD" stroke-opacity=".55" stroke-width="1.6">
+        <circle cx="100" cy="100" r="40"/><circle cx="100" cy="60" r="40"/><circle cx="134.6" cy="80" r="40"/>
+        <circle cx="134.6" cy="120" r="40"/><circle cx="100" cy="140" r="40"/><circle cx="65.4" cy="120" r="40"/><circle cx="65.4" cy="80" r="40"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Serendipitous Synchronicities, home">
+      <img src="assets/logo-icon-v2.png" width="56" height="56" alt="">
+      <span>Serendipitous<br>Synchronicities</span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="links" id="links">
+      <li><a href="readings.html">Coaching &amp; Readings</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="speaking.html">Speaking</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a class="btn btn-primary" href="contact.html">Book a reading</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Calm the climate within. <span class="warm">Change the world around you.</span></h1>
+        <p class="sub-line">No coincidence: a calmer you, a kinder world, a healing earth.</p>
+        <p class="what">Tarot, astrology, soul coaching, workshops and sanctuary horse sessions in Boulder.</p>
+        <p class="lead">I'm Susan Parker, a scientist turned spiritualist. I help you find calm, clarity and joy.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#readings">Book a reading <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="arrow-link" href="#experiences">Meet the horses <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="false">
+        <svg class="sun" viewBox="0 0 640 640" aria-hidden="true">
+          <g class="rays" stroke="#F28C38" stroke-width="9" stroke-linecap="round">
+            
+          </g>
+          <circle cx="320" cy="320" r="214" fill="#F28C38"/>
+          <circle cx="320" cy="320" r="168" fill="#F4C542"/>
+        </svg>
+        <figure class="arch" style="margin:0">
+          <img class="photo" src="assets/photos/hero-susan-horse-dog.jpg" width="1000" height="1250" alt="Susan Parker smiling beside a palomino horse, with a white dog sitting in front">
+        </figure>
+      </div>
+    </div>
+    <div class="facts" role="list">
+      <div class="wrap">
+        <ul>
+          <li role="listitem"><svg aria-hidden="true"><use href="#star"/></svg>Certified Happy for No Reason Trainer</li>
+          <li role="listitem"><svg aria-hidden="true"><use href="#leaf"/></svg>Reiki Levels 1 and 2</li>
+          <li role="listitem"><svg aria-hidden="true"><use href="#moon"/></svg><span>Featured in <a href="https://voyagedenver.com/interview/meet-susan-parker-daisy-chain-ltd-dba-daisy-chain-sanctuary/" rel="noopener">Voyage Denver</a>, <a href="https://canvasrebel.com/meet-susan-parker/" rel="noopener">CanvasRebel</a> and <a href="https://www.laweekly.com/daisy-chain-sanctuary-harnessing-horses-divine-intelligence-to-heal-and-grow-in-compassion-confidence-connectivity/" rel="noopener">LA Weekly</a></span></li>
+          <li role="listitem"><svg aria-hidden="true"><use href="#pin"/></svg>Boulder, Colorado</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="questions pad" id="questions">
+    <div class="wrap grid">
+      <h2>Questions people ask before they book</h2>
+      <ul class="qa">
+        <li>
+          <h3>Will this be too woo-woo?</h3>
+          <p>Maybe a little, and I'm okay with that! I'm a scientist first, so I bring a practical, grounded approach to everything I do. I'm also psychic, and sometimes messages come through from loved ones who have passed. A reading isn't a prediction machine. It's a space to hear your own questions more clearly, and sometimes to receive something unexpected. You don't have to believe in anything to find it useful.</p>
+        </li>
+        <li>
+          <h3>Am I going to hear something scary?</h3>
+          <p>No guaranteed predictions and no fortune-telling. We talk about what's on your heart, at a pace that feels good to you.</p>
+        </li>
+        <li>
+          <h3>I've never been around horses. Is it safe?</h3>
+          <p>All horse work is groundwork, and there's no riding. Guests who arrive nervous around animals often leave calmer and more confident.</p>
+        </li>
+        <li>
+          <h3>Is this therapy?</h3>
+          <p>No. I'm not a therapist. My work supports your wellness and doesn't replace medical or mental health care.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- READINGS & COACHING -->
+  <section class="offer dark pad on-dark" id="readings">
+    <div class="wrap">
+      <h2>Not sure where to start? Tell me what you're after.</h2>
+      <p class="lead">Pick the one that sounds most like you. I'll point you to one thing.</p>
+      <div class="finder">
+        <div class="opts" id="o1" role="group" aria-label="What are you looking for?"></div>
+        <div class="answer" id="a1" aria-live="polite"></div>
+      </div>
+      <p class="sliding">I believe this work should be available to everyone who's called to it. If cost is a barrier, reach out. I offer a sliding scale, no explanation needed.</p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="exp pad" id="experiences">
+    <div class="wrap">
+      <div class="grid">
+        <figure class="exp-art" style="margin:0">
+          <div class="frame">
+            <img class="photo" src="assets/photos/susan-and-daisy.jpg" width="1000" height="1250" loading="lazy" alt="Susan Parker smiling with Daisy, a silver palomino sanctuary horse">
+          </div>
+        </figure>
+        <div>
+          <h2>Hoofbeats &amp; Heartbeats <span class="sub">A horse sanctuary experience in Boulder</span></h2>
+          <p class="lead">Meet the sanctuary herd, learn their stories, groom them, and spend unhurried time bonding on the ground. No riding. All ages are welcome, babies included. Thirty minutes with a horse will change your life.</p>
+          <ul class="tickets">
+            <li>Spring through fall <b>$77 <small style="font:700 .9rem var(--body)">per person</small></b></li>
+            <li>Winter at the Sanctuary <b>$66 <small style="font:700 .9rem var(--body)">per person</small></b></li>
+            <li>Private group, up to 8 <b>$333</b></li>
+          </ul>
+          <p class="weather">If it's too icy or cold, we reschedule at no charge.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#contact" style="background:var(--navy);color:var(--cream)">Book the experience <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="arrow-link" href="https://www.airbnb.com/experiences/6319666" rel="noopener">Also on Airbnb <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="arrow-link" href="https://www.viator.com/tours/Boulder/Meet-Groom-and-Bond-with-Sanctuary-Horses-in-Boulder/d22773-5671202P1" rel="noopener">Also on Viator <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="quotes">
+        <figure><blockquote>“I walked away from the experience quite calmer than I arrived.”</blockquote><figcaption>Sabrina, Oklahoma City. Airbnb review</figcaption></figure>
+        <figure><blockquote>“The horses chose US, which was special.”</blockquote><figcaption>Beth, Keokuk. Airbnb review</figcaption></figure>
+        <figure><blockquote>“Susan was incredibly patient, kind, and supportive.”</blockquote><figcaption>Iko. Airbnb review</figcaption></figure>
+      </div>
+      <figure class="strip"><img src="assets/photos/herd.jpg" width="1600" height="1000" loading="lazy" alt="The Daisy Chain Sanctuary herd standing in a green pasture with the Boulder foothills behind"><figcaption>The sanctuary herd</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values pad on-dark" id="values">
+    <div class="wrap">
+      <h2>C.L.I.M.A.T.E.: our seven guiding values</h2>
+      <p class="tag">Calm the climate. Heal the earth. Heal ourselves.</p>
+      <p class="circle-line">Horses eat grass and poop dirt, and that's how healing works: in circles. Grass to horse, horse to soil, soil to grass. The climate we create within ourselves shapes how we treat each other and the earth we share. These seven values are how we tend that circle.</p>
+      <div class="stage" aria-live="polite">
+        <div class="big" id="eb" aria-hidden="true"></div>
+        <div class="txt">
+          <h3 id="en"></h3>
+          <p id="ed"></p>
+          <div class="arrows"><button class="arr" id="el" type="button" aria-label="Previous value"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#arrow"/></svg></button><button class="arr" id="er" type="button" aria-label="Next value"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <figure class="vpic"><img id="ep" src="https://images.unsplash.com/photo-1510715662615-65788376766c?w=800&h=1000&fit=crop&q=75&auto=format" width="800" height="1000" alt=""></figure>
+      </div>
+      <div class="steps" id="es" role="group" aria-label="Choose a value"></div>
+    </div>
+  </section>
+
+  <!-- SPEAKING -->
+  <section class="speak pad" id="speaking">
+    <div class="wrap grid">
+      <div>
+        <h2>Bring a talk to your group</h2>
+        <p class="lead">Talks on happiness, purpose and what horses teach us about worth and connection, drawn from my journey from scientist to spiritualist.</p>
+        <p class="who">I speak to schools, business and networking groups, corporate teams, wellness and women's retreats, nonprofits and conferences. Speaking fees are available on request.</p>
+        <a class="btn btn-primary" href="#contact">Ask about a talk <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <ul class="topics" aria-label="Talk topics">
+        <li><svg aria-hidden="true"><use href="#star"/></svg>Being happier, with my Happy for No Reason training</li>
+        <li><svg aria-hidden="true"><use href="#star"/></svg>From scientist to spiritualist: where science meets spirit</li>
+        <li><svg aria-hidden="true"><use href="#star"/></svg>Your worth isn't tied to your usefulness</li>
+        <li><svg aria-hidden="true"><use href="#star"/></svg>What horses teach us about connection, presence and calm</li>
+        <li><svg aria-hidden="true"><use href="#star"/></svg>Gratitude as a daily practice</li>
+      </ul>
+    </div>
+    <div class="wrap"><figure class="strip"><img src="assets/photos/workshop.jpg" width="1600" height="700" loading="lazy" alt="A gathering at the sanctuary with a fire, and a horse grazing in the pasture behind"><figcaption>Gathering at the sanctuary</figcaption></figure></div>
+  </section>
+
+  <!-- ABOUT + DAISY CHAIN -->
+  <section class="about pad" id="about">
+    <div class="wrap grid">
+      <figure class="arch" style="margin:0">
+        <img class="photo" src="assets/photos/susan-portrait.jpg" width="900" height="1125" loading="lazy" alt="Portrait of Susan Parker smiling in a teal blouse">
+      </figure>
+      <div>
+        <h2>Hi, I'm Susan.</h2>
+        <p class="lead">I'm a scientist turned spiritualist and a Certified Happy for No Reason Trainer. Daisy, a sanctuary horse, taught me that your worth isn't tied to how useful you are. That idea shapes everything I offer. My goal is to help you find your way to your own inner peace and happiness.</p><p class="support">No coincidence: a calmer you, a kinder world, a healing earth.</p>
+        <a class="arrow-link" href="about.html">Read my story <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="daisy">
+          <strong>Part of every horse session goes to Daisy Chain Sanctuary</strong> to care for the herd.
+          <br><a class="arrow-link" style="margin-top:10px" href="https://daisychainsanctuary.org" rel="noopener">Visit Daisy Chain Sanctuary <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL + EMAIL LIST -->
+  <section class="stay pad" id="stay">
+    <div class="wrap freebie">
+      <figure class="freebie-cover">
+        <img src="assets/free-gift-cover.png" alt="Cover of The Daisy Reflection, a free guide from Susan Parker" width="560" height="725" loading="lazy">
+      </figure>
+      <div class="freebie-copy">
+        <p class="kicker">A free gift from Susan</p>
+        <h2>The Daisy Reflection</h2>
+        <p class="lead">A short guide to remembering that you are worth more than what you do. It has five honest questions, one small practice and the story of the horse who taught me.</p>
+        <p>Join my email list and it's yours.</p>
+        <form class="inline-form" data-form="list">
+          <div class="field"><label for="list-email">Your email</label><input id="list-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+          <button class="btn btn-primary" type="submit">Send my free guide</button>
+        </form>
+        <p class="form-ok" data-ok="list" role="status">Thank you! Check your email soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact pad on-dark" id="contact">
+    <div class="wrap grid">
+      <div>
+        <h2>Let's talk</h2>
+        <p class="lead">Ask a question, book a session, or invite me to speak. I'll get back to you soon.</p>
+        <address>
+          <a href="mailto:susan@serendipitoussynchronicities.com">susan@serendipitoussynchronicities.com</a><br>
+          <a href="https://www.youtube.com/@SerendipitousSynchronicities" rel="noopener">Watch on YouTube</a>
+        </address>
+      </div>
+      <form data-form="contact" novalidate>
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="c-email">Your email</label><input id="c-email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="c-msg">How can I help?</label><textarea id="c-msg" rows="5" required placeholder="A reading, coaching, a horse experience, a talk, or a question"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send message <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p class="form-ok" data-ok="contact" role="status">Thank you! I'll be in touch soon.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><strong>Serendipitous Synchronicities, Ltd.</strong><br>When we calm the climate within, the earth heals with us.</div>
+      <nav aria-label="Footer">
+        <a href="readings.html">Coaching &amp; Readings</a><a href="experiences.html">Experiences</a><a href="speaking.html">Speaking</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="shop.html">Shop</a><a href="contact.html">Contact</a><a href="https://www.youtube.com/@SerendipitousSynchronicities" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Readings and coaching are for reflection and wellness. They are not therapy, and they do not replace medical, mental health, legal or financial advice.</p>
+  </div>
+</footer>
+
+<script>
+  // rays
+  (function(){
+    var g=document.querySelector('.sun .rays'); if(!g) return;
+    
+    var n=28, html='';
+    for(var i=0;i<n;i++){
+      var a=i*360/n*Math.PI/180, r1=232, r2=i%2?276:300;
+      html+='<line x1="'+(320+Math.cos(a)*r1).toFixed(1)+'" y1="'+(320+Math.sin(a)*r1).toFixed(1)+'" x2="'+(320+Math.cos(a)*r2).toFixed(1)+'" y2="'+(320+Math.sin(a)*r2).toFixed(1)+'"/>';
+    }
+    g.innerHTML=html;
+  })();
+
+  // values: one at a time
+  (function(){
+    var V=[
+      ['C','Compassion','Meeting all beings with tenderness and understanding, empathy put into action.','https://images.unsplash.com/photo-1510715662615-65788376766c?w=800&h=1000&fit=crop&q=75&auto=format','A woman resting her hand gently on a horse’s face'],
+      ['L','Love','Choosing to love unconditionally, even when it’s hard. The universal language of connection and creation.','https://images.unsplash.com/photo-1767481768409-b8a78e485324?w=800&h=1000&fit=crop&q=75&auto=format','A woman silhouetted against the setting sun, hands raised in a heart'],
+      ['I','Integrity','Being impeccable with your word and whole in your actions, never trading who you are for what’s easy.','https://images.unsplash.com/photo-1783397866901-e37638b88d21?w=800&h=1000&fit=crop&q=75&auto=format','A woman standing steady on a rock, looking out over mountains'],
+      ['M','Mindfulness','Returning to the here and now, where healing begins.','https://images.unsplash.com/photo-1551845792-14bd50072632?w=800&h=1000&fit=crop&q=75&auto=format','A woman sitting calmly on a rock beside a still lake'],
+      ['A','Acceptance','Welcoming what is, without needing to fix it.','https://images.unsplash.com/photo-1779805501958-7fc3be7be011?w=800&h=1000&fit=crop&q=75&auto=format','A woman with arms open wide in a sunny wildflower meadow'],
+      ['T','Truth','Truth sets you free to be your authentic self, a soul’s yes in a world of noise.','https://images.unsplash.com/photo-1617812191081-2a24e3f30e45?w=800&h=1000&fit=crop&q=75&auto=format','A woman laughing openly, face tilted to the sky'],
+      ['E','Empathy','Feeling with another’s heart, the seed from which compassion grows.','https://images.unsplash.com/photo-1721420585437-b6c48ea60802?w=800&h=1000&fit=crop&q=75&auto=format','Two friends embracing beside a lake at golden hour']
+    ];
+    var i=0,b=document.getElementById('eb'),n=document.getElementById('en'),d=document.getElementById('ed'),s=document.getElementById('es'),bs=[],p=document.getElementById('ep');V.forEach(function(v){(new Image()).src=v[3]});
+    function show(k){i=(k+7)%7;b.textContent=V[i][0];n.textContent=V[i][1];d.textContent=V[i][2];p.src=V[i][3];p.alt=V[i][4];
+      [b,n,d,p].forEach(function(e){e.classList.remove('fade');void e.offsetWidth;e.classList.add('fade')});
+      bs.forEach(function(x,j){x.setAttribute('aria-pressed',j===i)})}
+    V.forEach(function(v,k){var x=document.createElement('button');x.textContent=v[0];x.setAttribute('aria-label',v[1]);x.addEventListener('click',function(){show(k)});s.appendChild(x);bs.push(x)});
+    document.getElementById('el').addEventListener('click',function(){show(i-1)});
+    document.getElementById('er').addEventListener('click',function(){show(i+1)});
+    show(0);
+  })();
+
+  // readings: what are you looking for
+  (function(){
+    var O=[
+      ['I just want some clarity on what’s going on','Tarot reading','Most people start here','A welcoming first step. You bring a question or a feeling, and we look at it together. In person or on Zoom. Add an hour with the sanctuary horses for $55 if you like. I’m also intuitive and psychic, and sometimes loved ones who have passed come through with messages during a reading. I can’t promise who will come through or when, but when they do, I’ll share what I receive with care.','From $44','for 20 minutes, or $111 for 45','#contact','Book a reading'],
+      ['I want to understand myself better','Natal chart reading','Your strengths and patterns','Your birth chart shows strengths, patterns and purpose. Get it as a written reading by email, or work through it together in a 45-minute session.','$66','emailed or live','#contact','Book a chart reading'],
+      ['I want steady support to change something','Soul coaching','Ongoing, one-on-one','Support that draws on my Happy for No Reason training, Reiki and The Four Agreements. One hour a session, with a tarot reading if you like. 3 sessions $372 when paid up front.','From $155','a session','#contact','Book coaching','<div class="pkg"><h4>The Journey Package: 6 Sessions</h4><p>Six one-on-one soul coaching or reading sessions, 45 minutes to an hour each, to support real, lasting change, at your own pace, in person or on Zoom. Local to Boulder? Your package includes one session with the sanctuary horses.</p><div class="price">$555<small>a savings of more than $150</small></div></div>'],
+      ['I want time with the horses','Hoofbeats & Heartbeats','At the sanctuary in Boulder','Unhurried time grooming and bonding with sanctuary horses. No riding. All ages are welcome, babies included.','$77','per person, $66 in winter','#experiences','See the experience'],
+      ['I’m bringing a group','Soul workshop','Up to 8 people','Group workshops built on the Happy for No Reason 7-step process, woven with the C.L.I.M.A.T.E. values. Everyone gets attention.','From $33','per person','#contact','Ask about a workshop']
+    ];
+    var o=document.getElementById('o1'),a=document.getElementById('a1'),bs=[];
+    function show(i){bs.forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});var d=O[i];
+      a.classList.remove('fade');void a.offsetWidth;a.classList.add('fade');
+      a.innerHTML='<p class="for">'+d[2]+'</p><h3>'+d[1]+'</h3><p>'+d[3]+'</p><div class="price">'+d[4]+'<small>'+d[5]+'</small></div><a class="btn btn-primary" href="'+d[6]+'">'+d[7]+' <svg aria-hidden="true"><use href="#arrow"/></svg></a>'+(d[8]||'')}
+    O.forEach(function(d,i){var b=document.createElement('button');b.className='opt';b.type='button';b.textContent=d[0];b.addEventListener('click',function(){show(i)});o.appendChild(b);bs.push(b)});
+    show(0);
+  })();
+
+  // nav toggle
+  (function(){
+    var b=document.querySelector('.menu'), l=document.getElementById('links');
+    b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+    l.addEventListener('click',function(e){if(e.target.tagName==='A'){l.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+  })();
+
+  // forms: send to the site's own API
+  document.querySelectorAll('form[data-form]').forEach(function(f){
+    var hp=document.createElement('input');hp.type='text';hp.name='hp';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0';f.appendChild(hp);
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!f.checkValidity()){f.reportValidity();return}
+      var ok=document.querySelector('[data-ok="'+f.dataset.form+'"]');
+      var btn=f.querySelector('button[type=submit]');
+      var fields=[];
+      f.querySelectorAll('input,select,textarea').forEach(function(el){
+        if(el.name==='hp'||el.type==='submit'||el.type==='button')return;
+        var lab=f.querySelector('label[for="'+el.id+'"]');
+        fields.push({label:lab?lab.textContent.trim():(el.name||el.id),type:el.type,value:el.value});
+      });
+      if(btn){btn.disabled=true}
+      fetch('/api/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({form:f.dataset.form,page:location.pathname,hp:hp.value,fields:fields})})
+        .then(function(r){if(!r.ok)throw new Error('bad');return r.json()})
+        .then(function(){if(ok){ok.textContent=ok.dataset.msg||ok.textContent;ok.classList.add('show')}f.reset()})
+        .catch(function(){if(ok){ok.dataset.msg=ok.textContent;ok.textContent='Sorry, that did not go through. Please email susan@serendipitoussynchronicities.com.';ok.classList.add('show')}})
+        .finally(function(){if(btn){btn.disabled=false}});
+    });
+  });
+
+  </script>
+</body>
+</html>
