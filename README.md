@@ -15,4 +15,4 @@ Susan Parker's website. Plain HTML, CSS and JS plus one serverless function (`ap
 
 ## Welcome emails
 
-Edit `api/_emails.js`. Day 0 guide, day 2 Daisy, day 5 "What your body remembers", day 8 reading invite.
+Edit `api/_emails.js`. Day 0 guide, day 2 Daisy, day 7 "What your body remembers", day 10 reading invite.

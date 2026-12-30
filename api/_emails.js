@@ -1,4 +1,4 @@
-// The four welcome emails for The Daisy Reflection.
+// The four welcome emails (day 0, 2, 7, 10) for The Daisy Reflection.
 // Colors come from Susan's logo. Fonts are email-safe (Georgia and Arial) because
 // web fonts do not load in most inboxes.
 
@@ -95,7 +95,7 @@ const EMAILS = [
   },
   {
     key: 'body',
-    delayDays: 5,
+    delayDays: 7,
     subject: 'What your body remembers',
     preheader: 'Four small phrases for an old hurt.',
     html: (c) =>
@@ -119,7 +119,7 @@ const EMAILS = [
   },
   {
     key: 'reading',
-    delayDays: 8,
+    delayDays: 10,
     subject: 'Want company with what came up?',
     preheader: "A reading isn't a prediction machine.",
     html: (c) =>
