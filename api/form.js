@@ -62,6 +62,7 @@ export default async function handler(req, res) {
           from,
           to: [email],
           reply_to: notify || undefined,
+          headers: notify ? { 'List-Unsubscribe': `<mailto:${notify}?subject=unsubscribe>` } : undefined,
           subject: e.subject,
           html: e.html({ first, site, address, youtube }),
         };

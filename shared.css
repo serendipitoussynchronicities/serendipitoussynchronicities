@@ -260,3 +260,6 @@
 .freebie-copy>p:not(.lead):not(.kicker):not(.form-ok){margin:0 0 20px;font-weight:700}
 .freebie-copy .inline-form{max-width:520px}
 @media (max-width:860px){.freebie{grid-template-columns:1fr}.freebie-cover{margin-bottom:14px}}
+
+  .form-note{margin:12px 0 0;font-size:.85rem;line-height:1.5;opacity:.85}
+  .form-note a{color:inherit;text-decoration:underline}

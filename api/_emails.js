@@ -29,8 +29,8 @@ ${body}
 <tr><td style="background:${PURPLE};padding:22px 38px 24px;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.6;color:#ffffff;">
   <div style="font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:15px;margin-bottom:4px;">Susan Parker &middot; Serendipitous Synchronicities, Ltd.</div>
   You're getting this because you asked for The Daisy Reflection.<br>
-  ${esc(address)}<br>
-  To stop these emails, reply with the word unsubscribe.
+  ${address ? esc(address) + '<br>' : ''}
+  To stop these emails, reply with the word unsubscribe. <a href="${site}/privacy" style="color:#ffffff;">Privacy Policy</a>
 </td></tr>
 </table>
 </td></tr></table>

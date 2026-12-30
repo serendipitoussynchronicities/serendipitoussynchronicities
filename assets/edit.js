@@ -86,7 +86,7 @@
 
   // ---------- where a button or link can go ----------
   var DEST = [
-    ['Pages on my site', [['Home', 'home.html'], ['Coaching & Readings', 'readings.html'], ['Experiences', 'experiences.html'], ['Speaking', 'speaking.html'], ['About', 'about.html'], ['Shop', 'shop.html'], ['Contact', 'contact.html'], ['Blog', 'blog.html']]],
+    ['Pages on my site', [['Home', 'home.html'], ['Coaching & Readings', 'readings.html'], ['Experiences', 'experiences.html'], ['Speaking', 'speaking.html'], ['About', 'about.html'], ['Shop', 'shop.html'], ['Contact', 'contact.html'], ['Blog', 'blog.html'], ['Privacy Policy', 'privacy.html'], ['Terms and Disclaimers', 'terms.html']]],
     ['Sections of a page', [
       ['Home: free Daisy Reflection sign-up', 'home.html#stay'], ['Home: Not sure where to start?', 'home.html#readings'], ['Home: Hoofbeats & Heartbeats', 'home.html#experiences'],
       ['Home: C.L.I.M.A.T.E. values', 'home.html#values'], ['Home: Bring a talk', 'home.html#speaking'], ['Home: About Susan', 'home.html#about'], ['Home: Questions people ask', 'home.html#questions'], ['Home: Let\u2019s talk form', 'home.html#contact'],
