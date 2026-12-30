@@ -47,7 +47,7 @@ textarea{min-height:90px;resize:vertical}
 .help{padding:8px 18px;background:var(--teal-mist);font-size:.95rem}
 
 /* blog */
-.scroll{overflow:auto;padding:22px 18px 60px}
+.scroll{overflow:auto;padding:22px 18px 0}
 .wrapw{max-width:760px;margin:0 auto}
 .posts{display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none}
 .post{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -78,8 +78,9 @@ textarea{min-height:90px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--purple-deep);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;z-index:60;max-width:92vw}
 .toast.bad{background:var(--bad)}
 
-.actions.sticky{position:sticky;bottom:0;z-index:6;margin:22px -18px -60px;padding:12px 18px;background:var(--cream);border-top:2px solid var(--line);box-shadow:0 -6px 10px -8px rgba(36,20,51,.35)}
+.actions.sticky{position:sticky;bottom:0;z-index:6;margin:22px -18px 0;padding:12px 18px;background:var(--cream);border-top:2px solid var(--line);box-shadow:0 -6px 10px -8px rgba(36,20,51,.35)}
 .rt a.btn-primary{background:var(--orange);cursor:default}
 .rt .btn{margin:4px 0}
 select{min-height:46px}
 [hidden]{display:none!important}
+.wrapw>.posts{margin-bottom:40px}

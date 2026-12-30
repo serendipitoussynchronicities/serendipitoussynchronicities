@@ -84,6 +84,40 @@
     return h('div', { class: 'field' }, h('label', { for: id, text: label }), input, hint ? h('p', { class: 'hint', text: hint }) : null);
   }
 
+  // ---------- where a button or link can go ----------
+  var DEST = [
+    ['Pages on my site', [['Home', 'home.html'], ['Coaching & Readings', 'readings.html'], ['Experiences', 'experiences.html'], ['Speaking', 'speaking.html'], ['About', 'about.html'], ['Shop', 'shop.html'], ['Contact', 'contact.html'], ['Blog', 'blog.html']]],
+    ['Sections of a page', [
+      ['Home: free Daisy Reflection sign-up', 'home.html#stay'], ['Home: Not sure where to start?', 'home.html#readings'], ['Home: Hoofbeats & Heartbeats', 'home.html#experiences'],
+      ['Home: C.L.I.M.A.T.E. values', 'home.html#values'], ['Home: Bring a talk', 'home.html#speaking'], ['Home: About Susan', 'home.html#about'], ['Home: Questions people ask', 'home.html#questions'], ['Home: Let\u2019s talk form', 'home.html#contact'],
+      ['Coaching & Readings: Find your starting point', 'readings.html#choose'], ['Coaching & Readings: every offer in detail', 'readings.html#details'], ['Coaching & Readings: contact form', 'readings.html#get-in-touch'],
+      ['Speaking: Ask about a talk', 'speaking.html#ask'], ['Blog: join the email list', 'blog.html#join'], ['Experiences: contact form', 'experiences.html#get-in-touch'], ['About: contact form', 'about.html#get-in-touch']]],
+  ];
+  // A drop-down of the pages and sections of her site, plus "type an address" for anything else.
+  function destPicker(id, current) {
+    var sel = h('select', { id: id });
+    sel.appendChild(h('option', { value: '', text: 'Choose where it goes...' }));
+    DEST.forEach(function (g) { var og = h('optgroup', { label: g[0] }); g[1].forEach(function (d) { og.appendChild(h('option', { value: d[1], text: d[0] })); }); sel.appendChild(og); });
+    sel.appendChild(h('option', { value: '__custom', text: 'A web address I will type in' }));
+    var txt = h('input', { type: 'text', placeholder: 'https://', maxlength: '500', 'aria-label': 'Web address', style: 'margin-top:8px' });
+    var all = [].concat.apply([], DEST.map(function (g) { return g[1]; })).map(function (d) { return d[1]; });
+    var cur = String(current || '').replace(/^\//, '');
+    if (cur.charAt(0) === '#' && all.indexOf(S.page + '.html' + cur) > -1) cur = S.page + '.html' + cur;
+    if (cur && all.indexOf(cur) > -1) sel.value = cur; else if (cur) { sel.value = '__custom'; txt.value = current; }
+    var show = function () { txt.hidden = sel.value !== '__custom'; };
+    sel.addEventListener('change', show); show();
+    return {
+      el: h('div', {}, sel, txt),
+      value: function () { return sel.value === '__custom' ? txt.value.trim() : sel.value; },
+      error: function () {
+        var v = this.value();
+        if (!v) return 'Please choose where it goes.';
+        if (sel.value === '__custom' && !(/^(https?:\/\/|mailto:|tel:)\S+$/i.test(v) || /^\/?[a-z0-9-]+(\.html)?(#[\w-]+)?$/i.test(v) || /^#[\w-]+$/.test(v))) return 'Please start with https:// or use a page name like contact.html.';
+        return null;
+      }
+    };
+  }
+
   // ---------- pictures ----------
   var MAX_EDGE = 2000, MAX_BYTES = 1.5 * 1024 * 1024;
   async function toWebp(file) {
@@ -349,13 +383,13 @@
     async function editLink(a) {
       var n = labelNode(a);
       var txt = h('input', { id: 'lt', type: 'text', value: n ? n.nodeValue.trim() : '', maxlength: '120' });
-      var href = h('input', { id: 'lh', type: 'text', value: a.getAttribute('href') || '', maxlength: '500' });
+      var dest = destPicker('lh', a.getAttribute('href') || '');
       var ok = await modal({ title: 'Change this button', content: h('div', {},
         field('lt', 'What the button says', txt),
-        field('lh', 'Where it goes', href, 'A page address like contact.html, or a full web address starting with https://')),
-        actions: [{ label: 'Cancel', value: false }, { label: 'Done', kind: 'primary', value: true, validate: function () { return !txt.value.trim() ? 'Please type what the button should say.' : (!href.value.trim() ? 'Please enter where the button goes.' : null); } }] });
+        field('lh', 'Where it goes', dest.el, 'Pick a page or a part of a page, or choose to type a web address.')),
+        actions: [{ label: 'Cancel', value: false }, { label: 'Done', kind: 'primary', value: true, validate: function () { return !txt.value.trim() ? 'Please type what the button should say.' : dest.error(); } }] });
       if (!ok) return;
-      a.setAttribute('href', href.value.trim());
+      a.setAttribute('href', dest.value());
       if (n) n.nodeValue = txt.value.trim() + ' '; else a.insertBefore(a.ownerDocument.createTextNode(txt.value.trim() + ' '), a.firstChild);
       dirty();
     }
@@ -498,24 +532,24 @@
       tool('Link', 'Add a link to the selected words', async function () {
         var sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return toast('First select the words you want to turn into a link.', true);
         var range = sel.getRangeAt(0).cloneRange();
-        var url = h('input', { id: 'lu', type: 'text', placeholder: 'https://' });
-        var ok = await modal({ title: 'Add a link', content: field('lu', 'Where should it go?', url), actions: [{ label: 'Cancel', value: false }, { label: 'Add link', kind: 'primary', value: true, validate: function () { return /^(https?:\/\/|mailto:|tel:|\/)/i.test(url.value.trim()) ? null : 'Please start with https:// (or mailto: for an email address).'; } }] });
+        var dest = destPicker('lu', '');
+        var ok = await modal({ title: 'Add a link', content: field('lu', 'Where should it go?', dest.el), actions: [{ label: 'Cancel', value: false }, { label: 'Add link', kind: 'primary', value: true, validate: function () { return dest.error(); } }] });
         if (!ok) return;
-        rt.focus(); sel.removeAllRanges(); sel.addRange(range); document.execCommand('createLink', false, url.value.trim()); markDirty();
+        rt.focus(); sel.removeAllRanges(); sel.addRange(range); var lu = dest.value(); if (!/^(https?:|mailto:|tel:|\/)/i.test(lu)) lu = '/' + lu; document.execCommand('createLink', false, lu); markDirty();
       }),
       tool('Remove link', 'Remove link', function () { cmd('unlink'); }),
       tool('Fix spacing', 'Remove extra blank lines and broken lines', function () { tidy(); markDirty(); toast('Spacing tidied up.'); }),
       tool('Button', 'Add a button', async function () {
         var sel = getSelection(), range = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
         var label = h('input', { id: 'btl', type: 'text', maxlength: '60', value: sel && !sel.isCollapsed ? sel.toString().slice(0, 60) : '' });
-        var href = h('input', { id: 'bth', type: 'text', placeholder: 'https://' });
-        var ok = await modal({ title: 'Add a button', content: h('div', {}, field('btl', 'What the button says', label, 'For example: Book a reading'), field('bth', 'Where it goes', href, 'A full web address starting with https://, or a page of your site like contact.html')),
+        var dest = destPicker('bth', '');
+        var ok = await modal({ title: 'Add a button', content: h('div', {}, field('btl', 'What the button says', label, 'For example: Book a reading'), field('bth', 'Where it goes', dest.el, 'Pick a page or a part of a page, or choose to type a web address.')),
           actions: [{ label: 'Cancel', value: false }, { label: 'Add button', kind: 'primary', value: true, validate: function () {
             if (!label.value.trim()) return 'Please type what the button should say.';
-            return /^(https?:\/\/|mailto:|tel:|\/)\S+$/i.test(href.value.trim()) || /^[a-z0-9-]+(\.html)?(#[\w-]+)?$/i.test(href.value.trim()) ? null : 'Please start with https:// or use a page name like contact.html.';
+            return dest.error();
           } }] });
         if (!ok) return;
-        var u = href.value.trim(); if (!/^(https?:|mailto:|tel:|\/)/i.test(u)) u = '/' + u;
+        var u = dest.value(); if (!/^(https?:|mailto:|tel:|\/)/i.test(u)) u = '/' + u;
         rt.focus(); if (range) { sel.removeAllRanges(); sel.addRange(range); }
         var e = function (t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
         document.execCommand('insertHTML', false, '<p><a class="btn btn-primary" href="' + e(u) + '" contenteditable="false">' + e(label.value.trim()) + '</a></p><p><br></p>'); markDirty();
