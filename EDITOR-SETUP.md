@@ -66,3 +66,7 @@ Susan signs in at `/edit` with a code. She changes the words, pictures and butto
 5. Earlier versions: go back to yesterday's. (30 sec)
 6. Blog: write a post, add a photo, Preview, Publish, find it on the blog page. (90 sec)
 7. Take a post off the site; what to do if you forget your password. (30 sec)
+
+## Deploy log
+
+- 2026-12-30: editor variables added in Vercel; redeployed by pushing this note.
