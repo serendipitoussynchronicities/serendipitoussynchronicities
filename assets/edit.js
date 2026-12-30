@@ -513,6 +513,20 @@
 
     var rt = h('div', { class: 'rt', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Post text', spellcheck: 'true' });
     rt.innerHTML = post.body || '<p><br></p>';
+    function wrapLoose(html) {
+      var d = document.createElement('div'); d.innerHTML = html;
+      var out = document.createElement('div'), cur = null;
+      Array.prototype.slice.call(d.childNodes).forEach(function (n) {
+        var tag = n.nodeType === 1 ? n.tagName : '';
+        if (tag === 'DIV') { var p = document.createElement('p'); while (n.firstChild) p.appendChild(n.firstChild); n = p; tag = 'P'; }
+        if (/^(P|H2|H3|UL|OL|BLOCKQUOTE)$/.test(tag)) { cur = null; out.appendChild(n); return; }
+        if (n.nodeType === 3 && !n.nodeValue.trim() && !cur) return;
+        if (!cur) { cur = document.createElement('p'); out.appendChild(cur); }
+        cur.appendChild(n);
+      });
+      return out.innerHTML;
+    }
+    
     // Tidies spacing: removes empty paragraphs, turns stray line breaks into spaces, joins words back together
     function tidy() {
       var html = rt.innerHTML.replace(/<p>([\s\S]*?)<\/p>/g, function (m, inner) {
@@ -520,7 +534,7 @@
       }).replace(/<div>([\s\S]*?)<\/div>/g, '<p>$1</p>');
       rt.innerHTML = html || '<p><br></p>';
     }
-    if (post.body) { rt.innerHTML = rt.innerHTML.replace(/<p>(?:\s|<br>|&nbsp;)*<\/p>/g, '').replace(/([^\s.!?:"\u201d>])\s*<br>\s*/g, '$1 '); }
+    if (post.body) { rt.innerHTML = wrapLoose(rt.innerHTML).replace(/<p>(?:\s|<br>|&nbsp;)*<\/p>/g, '').replace(/([^\s.!?:"\u201d>])\s*<br>\s*/g, '$1 '); }
     var cmd = function (c, v) { rt.focus(); document.execCommand(c, false, v); markDirty(); };
     var tool = function (label, title, fn) { return h('button', { type: 'button', title: title, 'aria-label': title, text: label, onmousedown: function (e) { e.preventDefault(); }, onclick: fn }); };
     var tools = h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Formatting' },

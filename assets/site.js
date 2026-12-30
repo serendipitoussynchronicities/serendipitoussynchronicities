@@ -78,6 +78,19 @@
   }
 
   // ---- one post ----
+  function wrapLoose(html) {
+    var d = document.createElement('div'); d.innerHTML = html;
+    var out = document.createElement('div'), cur = null;
+    Array.prototype.slice.call(d.childNodes).forEach(function (n) {
+      var tag = n.nodeType === 1 ? n.tagName : '';
+      if (tag === 'DIV') { var p = document.createElement('p'); while (n.firstChild) p.appendChild(n.firstChild); n = p; tag = 'P'; }
+      if (/^(P|H2|H3|UL|OL|BLOCKQUOTE)$/.test(tag)) { cur = null; out.appendChild(n); return; }
+      if (n.nodeType === 3 && !n.nodeValue.trim() && !cur) return;
+      if (!cur) { cur = document.createElement('p'); out.appendChild(cur); }
+      cur.appendChild(n);
+    });
+    return out.innerHTML;
+  }
   function renderPost(p, cleanSlug) {
     var q = function (s) { return document.querySelector(s); };
     if (!p) {
@@ -99,7 +112,7 @@
       hero.hidden = false;
       hero.innerHTML = '<img src="' + esc(url(p.image)) + '" width="1000" height="750" alt="' + esc(p.imageAlt || '') + '">' + cap;
     } else hero.hidden = true;
-    q('#post-body').innerHTML = String(p.body || '').replace(/([^\s.!?:"\u201d>])\s*<br>\s*/g, '$1 ');
+    q('#post-body').innerHTML = wrapLoose(String(p.body || '')).replace(/([^\s.!?:"\u201d>])\s*<br>\s*/g, '$1 ');
   }
   window.renderPost = renderPost;
 
